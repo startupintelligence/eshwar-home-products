@@ -4,12 +4,12 @@ import { getImage } from "astro:assets";
 import catalogue from "../data/catalogue.json";
 import PublishedCatalogue from "../components/PublishedCatalogue";
 import { buildWhatsAppUrl, storeConfig } from "../data/store";
-import milletsImg from "../assets/images/pantry_whole_millets_1795627178343.jpg";
+import { traditionalRiceVarieties } from "../data/riceVarieties";
 import oilsImg from "../assets/images/pantry_cold_pressed_oils_1795627178653.jpg";
 import ragiImg from "../assets/images/ESH_Ragi_Pack.jpeg";
 import badamImg from "../assets/images/ESH_Badam_Pack.jpeg";
 
-async function buildShelfImageSet(image: ImageMetadata) {
+async function buildCoverImageSet(image: ImageMetadata) {
   const [w400, w800] = await Promise.all([
     getImage({ src: image, width: 400, height: 300, format: "webp", fit: "cover" }),
     getImage({ src: image, width: 800, height: 600, format: "webp", fit: "cover" }),
@@ -17,16 +17,29 @@ async function buildShelfImageSet(image: ImageMetadata) {
   return {
     src: w800.src,
     srcset: `${w400.src} 400w, ${w800.src} 800w`,
+    isPack: false,
+  };
+}
+
+async function buildPackImageSet(image: ImageMetadata) {
+  const [w400, w800] = await Promise.all([
+    getImage({ src: image, width: 400, height: 300, format: "webp", fit: "contain", background: "#F2EBE0" }),
+    getImage({ src: image, width: 800, height: 600, format: "webp", fit: "contain", background: "#F2EBE0" }),
+  ]);
+  return {
+    src: w800.src,
+    srcset: `${w400.src} 400w, ${w800.src} 800w`,
+    isPack: true,
   };
 }
 
 const [grainsVisual, oilsVisual, pantryVisual] = await Promise.all([
-  buildShelfImageSet(ragiImg),
-  buildShelfImageSet(oilsImg),
-  buildShelfImageSet(badamImg),
+  buildPackImageSet(ragiImg),
+  buildCoverImageSet(oilsImg),
+  buildPackImageSet(badamImg),
 ]);
 
-const shelfImages: Record<string, { src: string; srcset: string; alt: string; caption: string }> = {
+const shelfImages: Record<string, { src: string; srcset: string; alt: string; caption: string; isPack: boolean }> = {
   grains: {
     ...grainsVisual,
     alt: "Official Eshwar Home Products Ragi finger millet pouch pack",
@@ -43,32 +56,37 @@ const shelfImages: Record<string, { src: string; srcset: string; alt: string; ca
     caption: "Official Eshwar Home Products pack · Nuts, honey & snacks stocked in-store",
   },
 };
-void milletsImg;
+
 const siteRoot = Astro.site ?? new URL("https://startupintelligence.github.io");
 const pageUrl = new URL(`${import.meta.env.BASE_URL}products/`, siteRoot).toString();
 const storeId = `${new URL(import.meta.env.BASE_URL, siteRoot).toString()}#store`;
 const homeUrl = new URL(import.meta.env.BASE_URL, siteRoot).toString();
 const mapsUrl = storeConfig.mapsUrl;
+
 const shelfDetails = {
   grains: {
     label: "Rice & Millets (Siruthaniyam)",
-    intro: "Traditional rice, whole millets and millet flours for everyday meals, breakfast and tiffin. Use the Tamil and English grain names as a handy guide when asking the store.",
+    shortLabel: "Rice & Millets",
+    intro: "Traditional rice, whole millets and millet flours for everyday meals, breakfast and tiffin. Select any grain below to view options or check today's stock.",
     cues: ["Traditional rice varieties", "Thinai · Foxtail millet", "Varagu · Kodo millet", "Samai · Little millet", "Kuthiraivali · Barnyard millet", "Ragi · Finger millet", "Kambu · Pearl millet", "Millet flours", "Idli / Upma rava"],
     occasions: ["Breakfast & tiffin", "Everyday meals", "Pongal & upma"]
   },
   oils: {
-    label: "Cold-Pressed Oils, Ghee & Dairy (Chekku)",
+    label: "Cold-Pressed Oils, Ghee & Dairy",
+    shortLabel: "Chekku Oils & Dairy",
     intro: "Traditional wood-pressed gingelly, groundnut and coconut oils, alongside ghee and everyday dairy essentials for South Indian home cooking.",
-    cues: ["Wood-pressed gingelly oil", "Wood-pressed groundnut oil", "Wood-pressed coconut oil", "Ghee", "Everyday dairy essentials"],
+    cues: ["Wood-pressed gingelly oil", "Wood-pressed groundnut oil", "Wood-pressed coconut oil", "Clarified cow ghee", "Everyday dairy essentials"],
     occasions: ["Everyday cooking", "Seasoning & tempering", "Traditional recipes"]
   },
   pantry: {
     label: "Millet Snacks, Honey & Pantry",
+    shortLabel: "Snacks & Pantry",
     intro: "A practical pantry mix for teatime, tiffin and everyday kitchen planning, from millet-based quick-cook options to familiar pantry staples.",
-    cues: ["Millet flakes", "Sevai · vermicelli", "Millet pasta", "Millet cookies", "Sathumaavu · traditional mix", "Wild honey", "Native pulses", "Dry fruits & nuts"],
+    cues: ["Millet flakes", "Sevai · vermicelli", "Millet pasta", "Millet cookies", "Sathumaavu · traditional mix", "Wild forest honey", "Native pulses", "Dry fruits & nuts"],
     occasions: ["Teatime", "Tiffin", "Quick meals & snacks"]
   }
 };
+
 const pantryItemList = {
   "@context": "https://schema.org",
   "@graph": [
@@ -85,92 +103,280 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
 <SiteLayout title="The Pantry | Traditional Rice, Millets & Kitchen Essentials in Perambur" description="Explore traditional rice and Siruthaniyam millets, Chekku oils, ghee, millet snacks and everyday pantry categories at Eshwar Home Products in Perambur, Chennai. Ask the store about today's stock on WhatsApp." current="products">
   <script type="application/ld+json" set:html={JSON.stringify(pantryItemList)} />
   <script type="application/ld+json" set:html={JSON.stringify(pantryBreadcrumbs)} />
-  <section class="page-heading pantry-hero"><div class="container pantry-hero-grid">
-    <div class="pantry-hero-copy">
-      <p class="eyebrow">The Pantry · Perambur, Chennai</p>
-      <h1>Good things for<br /><em>everyday cooking.</em></h1>
-      <p>Explore traditional rice, millets, cooking essentials and familiar pantry favourites for everyday South Indian kitchens. Browse by shelf, then ask our team about the variety or pack size you need.</p>
-      <div class="hero-actions">
-        <a class="button pantry-hero-cta" href={mapsUrl} target="_blank" rel="noopener noreferrer">Visit Store &amp; Buy (Directions) ↗</a>
-        <a class="button-whatsapp" href={buildWhatsAppUrl("Hello Eshwar Home Products, please help me check today's pantry stock.")} target="_blank" rel="noopener noreferrer">Check stock on WhatsApp ↗</a>
-        <a class="text-link phone-action" href={storeConfig.phoneHref}>Call {storeConfig.phoneDisplay}</a>
+
+  <section class="page-heading pantry-hero">
+    <div class="container pantry-hero-grid">
+      <div class="pantry-hero-copy">
+        <p class="eyebrow">The Pantry · Perambur, Chennai</p>
+        <h1>Good things for<br /><em>everyday cooking.</em></h1>
+        <p>Explore traditional rice, millets, cooking essentials and familiar pantry favourites for everyday South Indian kitchens. Filter by shelf or search a variety below.</p>
+        <div class="hero-actions">
+          <a class="button pantry-hero-cta" href={mapsUrl} target="_blank" rel="noopener noreferrer">Visit Store &amp; Buy (Directions) ↗</a>
+          <a class="button-whatsapp" href={buildWhatsAppUrl("Hello Eshwar Home Products, please help me check today's pantry stock.")} target="_blank" rel="noopener noreferrer">Check stock on WhatsApp ↗</a>
+          <a class="text-link phone-action" href={storeConfig.phoneHref}>Call {storeConfig.phoneDisplay}</a>
+        </div>
+      </div>
+      <aside class="pantry-store-card" aria-label="Store details">
+        <p class="eyebrow">Visit our neighbourhood store</p>
+        <div class="pantry-store-detail"><span>Store location</span><address>{storeConfig.address}</address></div>
+        <div class="pantry-store-detail"><span>Opening hours</span><p>{storeConfig.shortHours}</p></div>
+        <div class="pantry-store-detail"><span>Direct contact</span><a href={storeConfig.phoneHref}>{storeConfig.phoneDisplay}</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section container pantry-page">
+    <div class="pantry-intro-row">
+      <div>
+        <p class="eyebrow">Three familiar shelves · 12 traditional rice varieties</p>
+        <h2>Find a place to start.</h2>
+      </div>
+      <p>Jump straight to a shelf, filter by category, or search for any grain, rice variety, oil, or pantry staple.</p>
+    </div>
+
+    <nav class="pantry-shelf-nav" aria-label="Jump to a pantry shelf">
+      {catalogue.groups.map((group, idx) => (
+        <a class="pantry-shelf-link" href={`#${group.id}`}>
+          <span class="pantry-shelf-link-copy">
+            <small>{String(idx + 1).padStart(2, "0")}</small>
+            <strong>{shelfDetails[group.id as keyof typeof shelfDetails]?.shortLabel ?? group.title}</strong>
+          </span>
+          <span aria-hidden="true">↘</span>
+        </a>
+      ))}
+      <a class="pantry-shelf-link" href="#rice-varieties">
+        <span class="pantry-shelf-link-copy">
+          <small>04</small>
+          <strong>12 Rice Varieties</strong>
+        </span>
+        <span aria-hidden="true">↘</span>
+      </a>
+    </nav>
+
+    <div class="pantry-controls" id="pantry-controls" aria-label="Filter and search The Pantry">
+      <div class="pantry-filter-tabs" role="group" aria-label="Filter by pantry shelf">
+        <button class="filter-button" type="button" data-pantry-filter="all" aria-pressed="true">All Pantry</button>
+        <button class="filter-button" type="button" data-pantry-filter="grains" aria-pressed="false">Rice &amp; Millets</button>
+        <button class="filter-button" type="button" data-pantry-filter="rice" aria-pressed="false">12 Rice Varieties</button>
+        <button class="filter-button" type="button" data-pantry-filter="oils" aria-pressed="false">Chekku Oils &amp; Dairy</button>
+        <button class="filter-button" type="button" data-pantry-filter="pantry" aria-pressed="false">Snacks &amp; Pantry</button>
+      </div>
+      <div class="pantry-inline-search-wrap">
+        <label class="sr-only" for="pantry-inline-search">Search pantry items and rice varieties</label>
+        <input
+          id="pantry-inline-search"
+          class="pantry-inline-search-input"
+          type="search"
+          placeholder="Search kavuni, poongar, ragi, oils..."
+          autocomplete="off"
+        />
+        <button class="pantry-inline-clear" type="button" id="pantry-inline-clear" hidden aria-label="Clear pantry search">Clear</button>
       </div>
     </div>
-    <aside class="pantry-store-card" aria-label="Store details">
-      <p class="eyebrow">Visit our neighbourhood store</p>
-      <div class="pantry-store-detail"><span>Store location</span><address>{storeConfig.address}</address></div>
-      <div class="pantry-store-detail"><span>Opening hours</span><p>{storeConfig.shortHours}</p></div>
-      <div class="pantry-store-detail"><span>Direct contact</span><a href={storeConfig.phoneHref}>{storeConfig.phoneDisplay}</a></div>
-    </aside>
-  </div></section>
-  <section class="pantry-real-photos" aria-labelledby="pantry-real-photos-title">
-    <div class="container">
-      <div class="pantry-real-photos-heading"><p class="eyebrow">STOREFRONT &amp; PRODUCT BOARDS</p><h2 id="pantry-real-photos-title">A closer look at Eshwar Home Products.</h2><p>View our Perambur storefront, printed Tamil product lists, and store location. Select any card to browse the shelves or find directions.</p></div>
+
+    <PublishedCatalogue client:visible />
+
+    <div class="pantry-search-status" id="pantry-search-status" hidden aria-live="polite">
+      <span id="pantry-search-text"></span>
+      <button class="pantry-search-clear" type="button" id="pantry-search-clear">Reset filters</button>
+    </div>
+    <div class="pantry-search-empty" id="pantry-search-empty" hidden>
+      <p id="pantry-search-empty-text"></p>
+      <button class="filter-button" type="button" id="pantry-search-empty-clear">Show all shelves</button>
+    </div>
+
+    <div class="pantry-grid-wrap" id="pantry-grid-wrap">
+      <div class="pantry-spinner" id="pantry-spinner" role="status" aria-live="polite" hidden>
+        <span class="pantry-spinner-ring" aria-hidden="true"></span>
+        <span class="sr-only" id="pantry-spinner-label"></span>
+      </div>
+
+      <div class="pantry-directory" id="pantry-shelves">
+        <div class="pantry-directory-inner">
+          {catalogue.groups.map((group, index) => {
+            const shelf = shelfDetails[group.id as keyof typeof shelfDetails];
+            const categoryName = shelf?.label ?? group.title;
+            const cues = shelf?.cues ?? group.items.map((item) => item.title);
+            const occasions = shelf?.occasions ?? [];
+            const riceNames = group.id === "grains" ? traditionalRiceVarieties.map((item) => item.name).join(" ") : "";
+            const searchText = `${categoryName} ${group.eyebrow} ${shelf?.intro ?? group.description} ${cues.join(" ")} ${occasions.join(" ")} ${riceNames}`.toLowerCase();
+            const message = `Hello Eshwar Home Products, please help me check today's stock for ${categoryName}.`;
+            const shelfVisual = shelfImages[group.id];
+            return (
+              <section class="pantry-group pantry-interactive-card" id={group.id} data-group={group.id} data-pantry-search-item data-search-text={searchText}>
+                <div class="pantry-group-visual">
+                  <div class={shelfVisual?.isPack ? "pantry-image-frame is-pack" : "pantry-image-frame"}>
+                    <img
+                      src={shelfVisual?.src ?? `${import.meta.env.BASE_URL}${group.placeholderImage}`}
+                      srcset={shelfVisual?.srcset}
+                      sizes="(max-width: 760px) 100vw, 420px"
+                      alt={shelfVisual?.alt ?? group.placeholderAlt}
+                      width="800"
+                      height="600"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </div>
+                  <p class="representative-caption">{shelfVisual?.caption ?? "Representative visual · Store photos coming soon"}</p>
+                </div>
+                <div class="pantry-group-content">
+                  <div class="pantry-group-heading">
+                    <span class="directory-number">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p class="eyebrow">{group.eyebrow}</p>
+                      <h2>{categoryName}</h2>
+                      <p>{shelf?.intro ?? group.description}</p>
+                    </div>
+                  </div>
+                  <p class="kitchen-cue-label">Items to ask about</p>
+                  <ul class="kitchen-cues">
+                    {cues.map((cue) => (
+                      <li>
+                        <button
+                          class="pantry-cue-btn"
+                          type="button"
+                          data-ehp-dialog="product"
+                          data-ehp-title={cue}
+                          data-ehp-meta={categoryName}
+                          data-ehp-description={`Ask our Perambur store team about current options and pack sizes for ${cue}.`}
+                          data-ehp-items={JSON.stringify([cue])}
+                          aria-haspopup="dialog"
+                        >
+                          <span>{cue}</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="meal-occasions">
+                    {occasions.map((occasion) => <span>{occasion}</span>)}
+                  </div>
+                  <div class="pantry-group-actions">
+                    <button
+                      class="pantry-quickview-trigger"
+                      type="button"
+                      data-ehp-dialog="product"
+                      data-ehp-title={categoryName}
+                      data-ehp-meta="Shelf guide"
+                      data-ehp-description={shelf?.intro ?? group.description}
+                      data-ehp-items={JSON.stringify(cues)}
+                      aria-haspopup="dialog"
+                    >
+                      View shelf details →
+                    </button>
+                    <a class="shelf-whatsapp-link" href={buildWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer">
+                      Check Today's Stock on WhatsApp ↗
+                    </a>
+                  </div>
+                  {group.id === "grains" && (
+                    <p class="rice-shelf-jump"><a href="#rice-varieties">Browse all 12 traditional rice photographs ↓</a></p>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      <section class="rice-varieties-section" id="rice-varieties" aria-labelledby="rice-varieties-title">
+        <div class="rice-varieties-heading">
+          <div>
+            <p class="eyebrow">Traditional Rice Collection · 12 Varieties</p>
+            <h2 id="rice-varieties-title">Traditional &amp; heirloom rice varieties.</h2>
+          </div>
+          <p>Browse our 12 traditional rice photographs below, then visit our Perambur store or message on WhatsApp to confirm today's harvest stock and pack sizes.</p>
+        </div>
+
+        <div class="rice-type-filters" role="group" aria-label="Filter traditional rice by grain type">
+          <button class="filter-button" type="button" data-rice-group-filter="all" aria-pressed="true">All 12 Varieties</button>
+          <button class="filter-button" type="button" data-rice-group-filter="red" aria-pressed="false">Red Rice (3)</button>
+          <button class="filter-button" type="button" data-rice-group-filter="white-samba" aria-pressed="false">White &amp; Samba (6)</button>
+          <button class="filter-button" type="button" data-rice-group-filter="black-forest" aria-pressed="false">Dark &amp; Forest (3)</button>
+        </div>
+
+        <div class="rice-varieties-grid" id="rice-varieties-grid">
+          {traditionalRiceVarieties.map((variety) => {
+            const waUrl = buildWhatsAppUrl(`Hello Eshwar Home Products, please help me check today's stock and pack sizes for ${variety.name}.`);
+            const varietySearchText = `${variety.name} ${variety.groupLabel} ${variety.note} ${variety.cues.join(" ")} traditional rice varieties`.toLowerCase();
+            return (
+              <article
+                class="rice-variety-card"
+                id={`rice-${variety.id}`}
+                data-rice-search-item
+                data-rice-group={variety.group}
+                data-search-text={varietySearchText}
+              >
+                <div class="rice-variety-media">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset={`${import.meta.env.BASE_URL}${variety.webpSmall} ${variety.webpSmallWidth}w, ${import.meta.env.BASE_URL}${variety.webpLarge} ${variety.webpLargeWidth}w`}
+                      sizes="(max-width: 560px) 100vw, (max-width: 960px) 46vw, 360px"
+                    />
+                    <img
+                      src={`${import.meta.env.BASE_URL}${variety.jpeg}`}
+                      alt={variety.alt}
+                      width={variety.width}
+                      height={variety.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <div class="rice-variety-body">
+                  <p class="rice-variety-kicker">{variety.groupLabel}</p>
+                  <h3>{variety.name}</h3>
+                  <p class="rice-variety-note">{variety.note}</p>
+                  <div class="rice-variety-actions">
+                    <button
+                      class="rice-variety-details"
+                      type="button"
+                      data-ehp-dialog="product"
+                      data-ehp-title={variety.name}
+                      data-ehp-meta="Traditional rice variety photograph"
+                      data-ehp-description={variety.note}
+                      data-ehp-items={JSON.stringify(variety.cues)}
+                      aria-haspopup="dialog"
+                    >
+                      View details
+                    </button>
+                    <a
+                      class="rice-variety-wa"
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Check ${variety.name} availability on WhatsApp`}
+                    >
+                      Check stock <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+
+    <section class="pantry-real-photos" id="storefront-boards" aria-labelledby="pantry-real-photos-title">
+      <div class="pantry-real-photos-heading">
+        <p class="eyebrow">Storefront &amp; Printed Product Boards</p>
+        <h2 id="pantry-real-photos-title">A closer look at Eshwar Home Products.</h2>
+        <p>View our Perambur storefront, printed Tamil product lists, and store location map.</p>
+      </div>
       <div class="pantry-real-photo-grid">
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Find Eshwar Home Products in Google Maps"><picture><source type="image/webp" srcset={`${import.meta.env.BASE_URL}images/business/EHP_Shop_Front_View-480.webp 480w, ${import.meta.env.BASE_URL}images/business/EHP_Shop_Front_View-768.webp 768w, ${import.meta.env.BASE_URL}images/business/EHP_Shop_Front_View-1280.webp 1280w`} sizes="(max-width: 700px) 100vw, 40vw" /><img src={`${import.meta.env.BASE_URL}images/business/EHP_Shop_Front_View.jpeg`} alt="Eshwar Home Products storefront in Perambur, Chennai" width="1288" height="966" loading="lazy" decoding="async" /></picture><span>Perambur storefront on Maps ↗</span></a>
         <a class="is-board" href="#grains" aria-label="Browse rice and millet varieties"><picture><source type="image/webp" srcset={`${import.meta.env.BASE_URL}images/business/EHP_Products1-480.webp 480w, ${import.meta.env.BASE_URL}images/business/EHP_Products1-767.webp 767w`} sizes="(max-width: 700px) 100vw, 25vw" /><img src={`${import.meta.env.BASE_URL}images/business/EHP_Products1.jpeg`} alt="Printed Tamil rice and Siruthaniyam millet product board from Eshwar Home Products" width="767" height="1280" loading="lazy" decoding="async" /></picture><span>Rice &amp; Millet Board →</span></a>
         <a class="is-board" href="#oils" aria-label="Explore Chekku oils, ghee, and pantry board"><picture><source type="image/webp" srcset={`${import.meta.env.BASE_URL}images/business/EHP_Products2-480.webp 480w, ${import.meta.env.BASE_URL}images/business/EHP_Products2-768.webp 768w, ${import.meta.env.BASE_URL}images/business/EHP_Products2-960.webp 960w`} sizes="(max-width: 700px) 100vw, 25vw" /><img src={`${import.meta.env.BASE_URL}images/business/EHP_Products2.jpeg`} alt="Printed Tamil Chekku oils, ghee, honey, and pantry product board from Eshwar Home Products" width="960" height="1600" loading="lazy" decoding="async" /></picture><span>Oils &amp; Pantry Board →</span></a>
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Open the store map in Google Maps"><picture><source type="image/webp" srcset={`${import.meta.env.BASE_URL}images/business/EHP_Map_Small-480.webp 480w, ${import.meta.env.BASE_URL}images/business/EHP_Map_Small-768.webp 768w`} sizes="(max-width: 700px) 100vw, 25vw" /><img src={`${import.meta.env.BASE_URL}images/business/EHP_Map_Small.jpeg`} alt="Map image for Eshwar Home Products in Perambur" width="1088" height="638" loading="lazy" decoding="async" /></picture><span>Open store location ↗</span></a>
       </div>
-    </div>
-  </section>
-  <section class="section container pantry-page">
-    <div class="pantry-intro-row">
-      <div><p class="eyebrow">Three familiar shelves</p><h2>Find a place to start.</h2></div>
-      <p>From traditional grains for breakfast and meals to cooking oils, teatime snacks and pantry staples, explore the categories in one simple guide.</p>
-    </div>
-    <nav class="pantry-shelf-nav pantry-track" aria-label="Jump to a pantry shelf">
-      {catalogue.groups.map((group) => <a class="pantry-shelf-link card" href={`#${group.id}`}><span>{shelfDetails[group.id as keyof typeof shelfDetails]?.label ?? group.title}</span><span aria-hidden="true">↘</span></a>)}
-    </nav>
-    <div class="catalogue-live-intro"><p class="eyebrow">Client-published products</p><h2>Recently published to the store catalogue</h2><p>Product details shown here come from the store's publishing system. For anything else, ask the team directly.</p></div>
-    <PublishedCatalogue client:visible />
-    <div class="pantry-search-status" id="pantry-search-status" hidden aria-live="polite">
-      <span id="pantry-search-text"></span>
-      <button class="pantry-search-clear" type="button" id="pantry-search-clear">Clear search</button>
-    </div>
-    <div class="pantry-search-empty" id="pantry-search-empty" hidden>
-      <p id="pantry-search-empty-text"></p>
-      <button class="filter-button" type="button" id="pantry-search-empty-clear">Show all shelves</button>
-    </div>
-    <div class="pantry-grid-wrap" id="pantry-grid-wrap">
-      <div class="pantry-spinner" id="pantry-spinner" role="status" aria-live="polite" hidden>
-        <span class="pantry-spinner-ring" aria-hidden="true"></span>
-        <span class="sr-only" id="pantry-spinner-label"></span>
-      </div>
-      <div class="pantry-directory" id="pantry-shelves">
-        <div class="pantry-directory-inner">
-        {catalogue.groups.map((group, index) => {
-          const shelf = shelfDetails[group.id as keyof typeof shelfDetails];
-          const categoryName = shelf?.label ?? group.title;
-          const cues = shelf?.cues ?? group.items.map((item) => item.title);
-          const occasions = shelf?.occasions ?? [];
-          const searchText = `${categoryName} ${group.eyebrow} ${shelf?.intro ?? group.description} ${cues.join(" ")} ${occasions.join(" ")}`.toLowerCase();
-          const message = `Hello Eshwar Home Products, please help me check today's stock for ${categoryName}.`;
-          const shelfVisual = shelfImages[group.id];
-          return <section class="pantry-group pantry-interactive-card" id={group.id} data-group={group.id} data-pantry-search-item data-search-text={searchText}>
-            <div class="pantry-group-visual">
-              <div class="pantry-image-frame"><img src={shelfVisual?.src ?? `${import.meta.env.BASE_URL}${group.placeholderImage}`} srcset={shelfVisual?.srcset} sizes="(max-width: 760px) 100vw, 420px" alt={shelfVisual?.alt ?? group.placeholderAlt} width="800" height="600" loading="lazy" decoding="async" /></div>
-              <p class="representative-caption">{shelfVisual?.caption ?? "Representative visual · Store photos coming soon"}</p>
-            </div>
-            <div class="pantry-group-content">
-              <div class="pantry-group-heading"><span class="directory-number">{String(index + 1).padStart(2, "0")}</span><div>
-                <p class="eyebrow">{group.eyebrow}</p><h2>{categoryName}</h2><p>{shelf?.intro ?? group.description}</p>
-              </div></div>
-              <p class="kitchen-cue-label">Kitchen-use guide</p>
-              <ul class="kitchen-cues">{(shelf?.cues ?? group.items.map((item) => item.title)).map((cue) => <li><button class="pantry-item-trigger" type="button" data-ehp-dialog="product" data-ehp-title={cue} data-ehp-description={"Ask the store about current options for " + cue + "."} data-ehp-items={JSON.stringify([cue])} aria-haspopup="dialog">{cue}</button></li>)}</ul>
-              <div class="meal-occasions">{(shelf?.occasions ?? []).map((occasion) => <span>{occasion}</span>)}</div>
-              <button class="pantry-quickview-trigger" type="button" data-ehp-dialog="product" data-ehp-title={categoryName} data-ehp-description={shelf?.intro ?? group.description} data-ehp-items={JSON.stringify(shelf?.cues ?? group.items.map((item) => item.title))} aria-haspopup="dialog">View shelf details →</button>
-              <a class="shelf-whatsapp-link" href={buildWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer">Check Today's Stock on WhatsApp ↗</a>
-              
-            </div>
-          </section>;
-        })}
-        </div>
-      </div>
-    </div>
+    </section>
+
     <p class="pantry-stock-note">Looking for a particular variety or pack size? Message us on WhatsApp anytime to check today's fresh arrivals and options.</p>
+
     <section class="pantry-faq" aria-labelledby="pantry-faq-title">
-      <p class="eyebrow">A little help before you visit</p><h2 id="pantry-faq-title">Pantry questions.</h2>
+      <p class="eyebrow">A little help before you visit</p>
+      <h2 id="pantry-faq-title">Pantry questions.</h2>
       <div class="pantry-faq-list">
         <details><summary>Can I ask about a Tamil millet name?</summary><p>Yes. Use the Tamil–English millet reference in our <a href={`${import.meta.env.BASE_URL}perambur-millet-store/#millet-reference`}>Perambur store guide</a>, then message the team about the variety you have in mind.</p></details>
         <details><summary>Can I check pack sizes before visiting?</summary><p>Yes. Send the product or variety name through WhatsApp and ask the team about current options.</p></details>
@@ -179,52 +385,41 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
         <details><summary>What are the store hours?</summary><p>{storeConfig.hours}</p></details>
       </div>
     </section>
-    <div class="enquiry-row"><div><p class="eyebrow">A neighbourhood pantry in Perambur</p><h2>Need help choosing a shelf?</h2><p class="store-location-note">Call or message the store. The team can help you check today's options before you visit.</p></div><a class="button" href={buildWhatsAppUrl("Hello Eshwar Home Products, I need help with the pantry range.")} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a></div>
+
+    <div class="enquiry-row">
+      <div>
+        <p class="eyebrow">A neighbourhood pantry in Perambur</p>
+        <h2>Need help choosing a shelf?</h2>
+        <p class="store-location-note">Call or message the store. The team can help you check today's options before you visit.</p>
+      </div>
+      <div class="enquiry-row-actions">
+        <a class="button" href={mapsUrl} target="_blank" rel="noopener noreferrer">Visit Store &amp; Buy ↗</a>
+        <a class="button-whatsapp" href={buildWhatsAppUrl("Hello Eshwar Home Products, I need help with the pantry range.")} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a>
+      </div>
+    </div>
   </section>
 </SiteLayout>
+
 <script>
   import "../scripts/catalogue-filter.js";
 
   const pantryShelves = document.querySelectorAll<HTMLElement>("[data-pantry-search-item]");
+  const pantryDirectory = document.getElementById("pantry-shelves");
+  const riceCards = document.querySelectorAll<HTMLElement>("[data-rice-search-item]");
+  const riceSection = document.getElementById("rice-varieties");
   const pantryStatus = document.getElementById("pantry-search-status");
   const pantryStatusText = document.getElementById("pantry-search-text");
   const pantryEmpty = document.getElementById("pantry-search-empty");
   const pantryEmptyText = document.getElementById("pantry-search-empty-text");
+  const pantryInlineInput = document.getElementById("pantry-inline-search") as HTMLInputElement | null;
+  const pantryInlineClear = document.getElementById("pantry-inline-clear");
+  const shelfFilterButtons = document.querySelectorAll<HTMLButtonElement>("[data-pantry-filter]");
+  const riceGroupButtons = document.querySelectorAll<HTMLButtonElement>("[data-rice-group-filter]");
   const pantryClearButtons = [
     document.getElementById("pantry-search-clear"),
-    document.getElementById("pantry-search-empty-clear")
+    document.getElementById("pantry-search-empty-clear"),
+    pantryInlineClear,
   ].filter((el): el is HTMLElement => Boolean(el));
-
-  const applyPantrySearch = (rawQuery: string) => {
-    const query = rawQuery.trim().toLowerCase();
-    let visibleCount = 0;
-
-    pantryShelves.forEach((shelf) => {
-      const text = shelf.dataset.searchText ?? "";
-      const matches = !query || text.includes(query);
-      shelf.hidden = !matches;
-      if (matches) visibleCount += 1;
-    });
-
-    if (pantryStatus && pantryStatusText) {
-      if (query) {
-        pantryStatus.hidden = false;
-        pantryStatusText.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "shelf" : "shelves"} matching "${rawQuery.trim()}"`;
-      } else {
-        pantryStatus.hidden = true;
-      }
-    }
-
-    if (pantryEmpty && pantryEmptyText) {
-      if (query && visibleCount === 0) {
-        pantryEmpty.hidden = false;
-        pantryEmptyText.textContent = `No pantry shelves matched "${rawQuery.trim()}". Try millets, rice, oils, ghee, honey, or nuts.`;
-      } else {
-        pantryEmpty.hidden = true;
-        pantryEmptyText.textContent = "";
-      }
-    }
-  };
 
   const pantryGridWrap = document.getElementById("pantry-grid-wrap");
   const pantrySpinner = document.getElementById("pantry-spinner");
@@ -232,103 +427,1045 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
   const pantryReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let pantrySearchTimer: number | undefined;
 
+  let activeShelfFilter = "all";
+  let activeRiceGroup = "all";
+  let activeQuery = "";
+
+  const syncFilterButtons = () => {
+    shelfFilterButtons.forEach((btn) => {
+      const pressed = btn.dataset.pantryFilter === activeShelfFilter;
+      btn.setAttribute("aria-pressed", String(pressed));
+    });
+    riceGroupButtons.forEach((btn) => {
+      const pressed = btn.dataset.riceGroupFilter === activeRiceGroup;
+      btn.setAttribute("aria-pressed", String(pressed));
+    });
+    if (pantryInlineClear) {
+      pantryInlineClear.hidden = !activeQuery;
+    }
+  };
+
+  const applyPantryFilters = () => {
+    const query = activeQuery.trim().toLowerCase();
+    let visibleShelves = 0;
+    let visibleRice = 0;
+
+    pantryShelves.forEach((shelf) => {
+      const groupId = shelf.dataset.group ?? "";
+      const text = shelf.dataset.searchText ?? "";
+      const shelfAllowed =
+        activeShelfFilter === "all" || activeShelfFilter === groupId;
+      const matchesQuery = !query || text.includes(query);
+      const visible = shelfAllowed && matchesQuery;
+      shelf.hidden = !visible;
+      if (visible) visibleShelves += 1;
+    });
+
+    if (pantryDirectory) {
+      pantryDirectory.hidden = visibleShelves === 0;
+    }
+
+    const riceSectionAllowed =
+      activeShelfFilter === "all" ||
+      activeShelfFilter === "rice" ||
+      activeShelfFilter === "grains";
+
+    riceCards.forEach((card) => {
+      const riceGroup = card.dataset.riceGroup ?? "";
+      const text = card.dataset.searchText ?? "";
+      const groupAllowed = activeRiceGroup === "all" || activeRiceGroup === riceGroup;
+      const matchesQuery = !query || text.includes(query);
+      const visible = riceSectionAllowed && groupAllowed && matchesQuery;
+      card.hidden = !visible;
+      if (visible) visibleRice += 1;
+    });
+
+    if (riceSection) {
+      const hideRiceSection =
+        !riceSectionAllowed || (Boolean(query) && visibleRice === 0) || visibleRice === 0;
+      riceSection.hidden = hideRiceSection;
+    }
+
+    const hasActiveControls =
+      Boolean(query) || activeShelfFilter !== "all" || activeRiceGroup !== "all";
+
+    if (pantryStatus && pantryStatusText) {
+      if (hasActiveControls) {
+        pantryStatus.hidden = false;
+        const parts: string[] = [];
+        if (visibleShelves > 0) parts.push(`${visibleShelves} ${visibleShelves === 1 ? "shelf" : "shelves"}`);
+        if (visibleRice > 0) parts.push(`${visibleRice} rice ${visibleRice === 1 ? "variety" : "varieties"}`);
+        const summary = parts.length ? parts.join(" and ") : "0 items";
+        pantryStatusText.textContent = query
+          ? `Showing ${summary} matching "${activeQuery.trim()}"`
+          : `Showing ${summary}`;
+      } else {
+        pantryStatus.hidden = true;
+      }
+    }
+
+    if (pantryEmpty && pantryEmptyText) {
+      if (visibleShelves === 0 && visibleRice === 0) {
+        pantryEmpty.hidden = false;
+        pantryEmptyText.textContent = query
+          ? `No pantry shelves or rice varieties matched "${activeQuery.trim()}". Try millets, kavuni, seeraga, poongar, oils, ghee, or nuts.`
+          : "No items match the current filter selection.";
+      } else {
+        pantryEmpty.hidden = true;
+        pantryEmptyText.textContent = "";
+      }
+    }
+
+    syncFilterButtons();
+  };
+
   const setPantryLoading = (loading: boolean) => {
     if (pantryGridWrap) pantryGridWrap.classList.toggle("is-updating", loading);
     if (pantrySpinner) pantrySpinner.hidden = !loading;
-    if (pantrySpinnerLabel) pantrySpinnerLabel.textContent = loading ? "Updating pantry shelves" : "";
+    if (pantrySpinnerLabel) pantrySpinnerLabel.textContent = loading ? "Updating pantry items" : "";
   };
 
-  window.addEventListener("ehp:product-search", (event) => {
-    const detail = (event as CustomEvent<{ query?: string }>).detail;
-    const nextQuery = detail?.query ?? "";
+  const scheduleFilterUpdate = () => {
     if (pantrySearchTimer) window.clearTimeout(pantrySearchTimer);
     if (pantryReducedMotion) {
       setPantryLoading(false);
-      applyPantrySearch(nextQuery);
+      applyPantryFilters();
       return;
     }
     setPantryLoading(true);
     pantrySearchTimer = window.setTimeout(() => {
-      applyPantrySearch(nextQuery);
+      applyPantryFilters();
       setPantryLoading(false);
-    }, 220);
+    }, 160);
+  };
+
+  shelfFilterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeShelfFilter = btn.dataset.pantryFilter ?? "all";
+      if (activeShelfFilter !== "all" && activeShelfFilter !== "rice" && activeShelfFilter !== "grains") {
+        activeRiceGroup = "all";
+      }
+      applyPantryFilters();
+    });
+  });
+
+  riceGroupButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeRiceGroup = btn.dataset.riceGroupFilter ?? "all";
+      applyPantryFilters();
+    });
+  });
+
+  pantryInlineInput?.addEventListener("input", () => {
+    activeQuery = pantryInlineInput.value;
+    scheduleFilterUpdate();
+  });
+
+  window.addEventListener("ehp:product-search", (event) => {
+    const detail = (event as CustomEvent<{ query?: string }>).detail;
+    activeQuery = detail?.query ?? "";
+    if (pantryInlineInput && pantryInlineInput.value !== activeQuery) {
+      pantryInlineInput.value = activeQuery;
+    }
+    scheduleFilterUpdate();
   });
 
   pantryClearButtons.forEach((button) => {
     button.addEventListener("click", () => {
       if (pantrySearchTimer) window.clearTimeout(pantrySearchTimer);
       setPantryLoading(false);
+      activeQuery = "";
+      if (button !== pantryInlineClear) {
+        activeShelfFilter = "all";
+        activeRiceGroup = "all";
+      }
+      if (pantryInlineInput) pantryInlineInput.value = "";
+      applyPantryFilters();
       window.dispatchEvent(new CustomEvent("ehp:clear-product-search"));
     });
   });
 
   const initialPantryQuery = new URLSearchParams(window.location.search).get("q") ?? "";
   if (initialPantryQuery) {
-    applyPantrySearch(initialPantryQuery);
+    activeQuery = initialPantryQuery;
+    if (pantryInlineInput) pantryInlineInput.value = initialPantryQuery;
+    applyPantryFilters();
   }
 </script>
+
 <style>
-  .pantry-page h2,.pantry-page h3 { text-wrap: balance; }
-  .pantry-real-photos { padding:32px 0 12px; }
-  .pantry-real-photos-heading { max-width:650px; margin-bottom:18px; }
-  .pantry-real-photos-heading h2 { margin:6px 0; font:600 clamp(1.7rem,3vw,2.35rem)/1.15 var(--serif); }
-  .pantry-real-photos-heading > p:last-child { color:var(--text-muted); font-size:.9375rem; line-height:1.65; }
-  .pantry-real-photo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-  .pantry-real-photo-grid a { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid var(--border-light); border-radius:10px; background:var(--bg-card); color:var(--text-main); text-decoration:none; }
-  .pantry-real-photo-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
-  .pantry-real-photo-grid a.is-board img { object-fit:contain; background:#FFFFFF; padding:6px; }
-  .pantry-real-photo-grid span { display:flex; min-height:42px; align-items:center; padding:10px 12px; font-size:.8125rem; font-weight:600; }
-  .pantry-real-photo-grid a:focus-visible { outline:2px solid var(--accent-green); outline-offset:3px; }
-  @media(max-width:760px) { .pantry-real-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
-  .pantry-intro-row { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:32px; align-items:end; margin-bottom:28px; }
-  .pantry-intro-row h2,.catalogue-live-intro h2 { margin:8px 0 0; font:600 clamp(2rem,4vw,2.75rem)/1.1 var(--serif); }
-  .pantry-intro-row > p,.catalogue-live-intro > p:last-child { margin:0; color:var(--text-muted); font-size:.9375rem; line-height:1.75; }
-  .catalogue-live-intro { margin:32px 0 16px; padding:20px 0 14px; border-top:1px solid var(--border-light); }
-  .catalogue-live-intro h2 { font-size:1.65rem; }
-  .catalogue-live-intro > p:last-child { margin-top:8px; }
-  .pantry-group { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:clamp(24px,4vw,48px); align-items:start; padding:34px 0; border-bottom:1px solid var(--border-light); }
-  .pantry-group-visual { min-width:0; }
-  .pantry-image-frame { overflow:hidden; aspect-ratio:4/3; border:1px solid var(--border-light); border-radius:12px; background:var(--bg-subtle); }
-  .pantry-image-frame img { display:block; width:100%; height:100%; object-fit:cover; }
-  .representative-caption { margin:8px 0 0; color:var(--text-muted); font-size:.8125rem; }
-  .pantry-group-heading { display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; }
-  .pantry-group-heading h2 { margin:4px 0 8px; font:600 clamp(1.55rem,2.8vw,2.1rem)/1.18 var(--serif); }
-  .pantry-group-heading div > p:last-child { margin:0; color:var(--text-muted); font-size:.9375rem; line-height:1.75; }
-  .kitchen-cue-label { margin:20px 0 9px; color:var(--accent-brass); font-size:.8125rem; font-weight:700; letter-spacing:.03em; }
-  .kitchen-cues { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
-  .kitchen-cues li { display:flex; min-height:36px; align-items:center; padding:4px 12px; border:1px solid var(--border-light); border-radius:8px; background:var(--bg-card); color:var(--text-main); font-size:.875rem; line-height:1.35; }
-  .meal-occasions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .meal-occasions span { color:var(--text-muted); font-size:.8125rem; }
-  .meal-occasions span + span::before { content:"·"; margin-right:8px; color:var(--accent-brass); }
-  .pantry-page .shelf-whatsapp-link { display:inline-flex; min-height:46px; align-items:center; justify-content:center; margin:16px 0 8px; padding:0 18px; border:1px solid var(--accent-green); border-radius:8px; background:var(--accent-green); color:#FFFFFF; font-size:.875rem; font-weight:600; text-decoration:none; }
-  .pantry-page .shelf-whatsapp-link:hover { background:var(--accent-green-hover); border-color:var(--accent-green-hover); color:#FFFFFF; }
-  .pantry-quickview-trigger { display:inline-flex; min-height:46px; align-items:center; justify-content:center; margin:16px 10px 8px 0; padding:0 16px; border:1px solid var(--border-light); border-radius:8px; background:var(--bg-card); color:var(--text-main); font:inherit; font-size:.875rem; font-weight:600; cursor:pointer; }
-  .pantry-quickview-trigger:hover { border-color:var(--accent-green); background:var(--bg-subtle); }
-  .pantry-stock-note { margin:26px 0; padding:16px 18px; border:1px solid var(--border-light); border-radius:10px; background:var(--bg-subtle); color:var(--text-main); font-size:.9375rem; line-height:1.65; }
-  .pantry-faq { margin:42px 0 24px; padding:28px 0 12px; border-top:1px solid var(--border-light); }
-  .pantry-faq h2 { margin:8px 0 20px; font:600 clamp(1.8rem,3vw,2.4rem)/1.12 var(--serif); }
-  .pantry-faq-list { border-top:1px solid var(--border-light); }
-  .pantry-faq-list details { border-bottom:1px solid var(--border-light); }
-  .pantry-faq-list summary { display:flex; min-height:52px; align-items:center; padding:12px 28px 12px 0; cursor:pointer; font:600 1rem/1.4 var(--sans); }
-  .pantry-faq-list details p { max-width:720px; margin:0 0 18px; color:var(--text-muted); font-size:.9375rem; }
-  .pantry-faq-list a { text-underline-offset:3px; color:var(--accent-green); font-weight:600; }
-  .enquiry-row { margin-top:24px; }
-  .pantry-group[hidden],.pantry-search-status[hidden],.pantry-search-empty[hidden],.pantry-spinner[hidden] { display:none; }
-  .pantry-grid-wrap { position:relative; }
-  .pantry-grid-wrap.is-updating .pantry-directory { opacity:.45; transition:opacity 160ms var(--ease-out); }
-  .pantry-spinner { position:absolute; top:28px; left:50%; z-index:4; transform:translateX(-50%); display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--border-light); border-radius:50%; background:rgba(250,249,246,.96); box-shadow:0 8px 20px rgba(23,29,24,.12); pointer-events:none; }
-  .pantry-spinner-ring { width:22px; height:22px; border:2.5px solid rgba(66,39,25,.16); border-top-color:var(--accent-green); border-radius:50%; animation:pantrySpin 650ms linear infinite; }
-  @keyframes pantrySpin { to { transform:rotate(360deg); } }
-  .pantry-search-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 8px; padding:12px 16px; border:1px solid var(--border-light); border-radius:10px; background:var(--bg-subtle); color:var(--text-main); font-size:.9375rem; }
-  .pantry-search-clear { border:0; padding:4px 0; background:transparent; color:var(--accent-green); font-size:.875rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-  .pantry-search-empty { margin:18px 0; padding:24px; border:1px solid var(--border-light); border-radius:12px; background:var(--bg-card); }
-  .pantry-search-empty p { margin:0 0 12px; color:var(--text-muted); font-size:.9375rem; }
-  @media(max-width:760px) {
-    .pantry-hero { padding: 28px 0 34px; }
-    .pantry-intro-row,.pantry-group { grid-template-columns:minmax(0,1fr); gap:16px; }
-    .pantry-group-visual { max-width:560px; }
-    .kitchen-cues li { min-height: 44px; padding: 2px 12px; }
+  .pantry-page h2,
+  .pantry-page h3 {
+    text-wrap: balance;
+  }
+
+  .pantry-intro-row {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 16px 32px;
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
+  .pantry-intro-row h2 {
+    margin: 6px 0 0;
+    font: 600 clamp(1.85rem, 3.6vw, 2.65rem)/1.1 var(--serif);
+  }
+
+  .pantry-intro-row > p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .9375rem;
+    line-height: 1.7;
+  }
+
+  /* Balanced 4-column desktop / 2x2 tablet / hairline vertical stack mobile jump index */
+  .pantry-shelf-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 22px;
+  }
+
+  .pantry-shelf-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    text-decoration: none;
+    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  }
+
+  .pantry-shelf-link:hover,
+  .pantry-shelf-link:focus-visible {
+    border-color: var(--accent-green);
+    background: var(--bg-subtle);
+  }
+
+  .pantry-shelf-link > span:last-child {
+    color: var(--accent-brass);
+    flex-shrink: 0;
+  }
+
+  .pantry-shelf-link-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pantry-shelf-link-copy small {
+    color: var(--accent-brass);
+    font-family: var(--sans);
+    font-size: .75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pantry-shelf-link-copy strong {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .pantry-shelf-nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pantry-shelf-nav {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .pantry-shelf-link {
+      min-height: 50px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .pantry-shelf-link + .pantry-shelf-link {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pantry-shelf-link-copy {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 10px;
+    }
+  }
+
+  /* Unified On-Page Filter & Search Toolbar */
+  .pantry-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin: 0 0 26px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+  }
+
+  .pantry-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pantry-filter-tabs .filter-button,
+  .rice-type-filters .filter-button {
+    min-height: 40px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  .pantry-inline-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 250px;
+    max-width: 340px;
+  }
+
+  .pantry-inline-search-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: .9rem;
+  }
+
+  .pantry-inline-search-input:focus-visible {
+    border-color: var(--accent-green);
+  }
+
+  .pantry-inline-clear {
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pantry-inline-clear[hidden] {
+    display: none;
+  }
+
+  .catalogue-live-block {
+    margin: 0 0 28px;
+  }
+
+  .catalogue-live-intro {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .catalogue-live-intro h2 {
+    margin: 6px 0 0;
+    font: 600 1.55rem/1.15 var(--serif);
+  }
+
+  .catalogue-live-intro > p:last-child {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: .9375rem;
+    line-height: 1.65;
+  }
+
+  .pantry-group {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    gap: clamp(22px, 4vw, 48px);
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .pantry-group-visual {
+    min-width: 0;
+  }
+
+  .pantry-image-frame {
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+  }
+
+  .pantry-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pantry-image-frame.is-pack {
+    padding: 10px;
+    background: var(--bg-subtle);
+  }
+
+  .pantry-image-frame.is-pack img {
+    object-fit: contain;
+  }
+
+  .representative-caption {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: .8125rem;
+  }
+
+  .pantry-group-heading {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pantry-group-heading h2 {
+    margin: 4px 0 8px;
+    font: 600 clamp(1.5rem, 2.7vw, 2.05rem)/1.18 var(--serif);
+  }
+
+  .pantry-group-heading div > p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .9375rem;
+    line-height: 1.72;
+  }
+
+  .kitchen-cue-label {
+    margin: 18px 0 10px;
+    color: var(--accent-brass);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .kitchen-cues {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kitchen-cues li {
+    min-width: 0;
+  }
+
+  .pantry-cue-btn {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: .84rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+
+  .pantry-cue-btn span:last-child {
+    color: var(--accent-brass);
+    font-size: .8rem;
+    flex-shrink: 0;
+  }
+
+  .pantry-cue-btn:hover,
+  .pantry-cue-btn:focus-visible {
+    border-color: var(--accent-green);
+    background: var(--bg-subtle);
+  }
+
+  .meal-occasions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .meal-occasions span {
+    color: var(--text-muted);
+    font-size: .8125rem;
+  }
+
+  .meal-occasions span + span::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--accent-brass);
+  }
+
+  .pantry-group-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .pantry-quickview-trigger {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pantry-quickview-trigger:hover {
+    border-color: var(--accent-green);
+    background: var(--bg-subtle);
+  }
+
+  .pantry-page .shelf-whatsapp-link {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid var(--accent-green);
+    border-radius: 8px;
+    background: var(--accent-green);
+    color: #FFFFFF;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pantry-page .shelf-whatsapp-link:hover {
+    background: var(--accent-green-hover);
+    border-color: var(--accent-green-hover);
+    color: #FFFFFF;
+  }
+
+  .rice-shelf-jump {
+    margin: 12px 0 0;
+    font-size: .875rem;
+  }
+
+  .rice-shelf-jump a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    color: var(--accent-green);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  /* Traditional Rice Collection (12 Varieties) */
+  .rice-varieties-section {
+    padding: 38px 0 26px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .rice-varieties-section[hidden],
+  .rice-variety-card[hidden],
+  .pantry-directory[hidden] {
+    display: none;
+  }
+
+  .rice-varieties-heading {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 16px 32px;
+    align-items: end;
+    margin-bottom: 18px;
+  }
+
+  .rice-varieties-heading h2 {
+    margin: 6px 0 0;
+    font: 600 clamp(1.7rem, 3.2vw, 2.35rem)/1.12 var(--serif);
+  }
+
+  .rice-varieties-heading > p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .9375rem;
+    line-height: 1.7;
+  }
+
+  .rice-type-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .rice-varieties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .rice-variety-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+
+  .rice-variety-media {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .rice-variety-media picture,
+  .rice-variety-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rice-variety-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .rice-variety-kicker {
+    margin: 0 0 4px;
+    color: var(--accent-brass);
+    font-size: .78rem;
+    font-weight: 600;
+  }
+
+  .rice-variety-body h3 {
+    margin: 0;
+    color: var(--text-main);
+    font: 600 1.125rem/1.25 var(--serif);
+  }
+
+  .rice-variety-note {
+    margin: 8px 0 14px;
+    color: var(--text-muted);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+
+  .rice-variety-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .rice-variety-details,
+  .rice-variety-wa {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: .84rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .rice-variety-details {
+    border: 1px solid var(--border-light);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: inherit;
+  }
+
+  .rice-variety-details:hover {
+    border-color: var(--accent-green);
+    background: var(--bg-subtle);
+  }
+
+  .rice-variety-wa {
+    border: 1px solid var(--accent-green);
+    background: var(--accent-green);
+    color: #FFFFFF;
+  }
+
+  .rice-variety-wa:hover {
+    border-color: var(--accent-green-hover);
+    background: var(--accent-green-hover);
+    color: #FFFFFF;
+  }
+
+  .rice-variety-details:focus-visible,
+  .rice-variety-wa:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+  }
+
+  /* Storefront & Printed Product Boards */
+  .pantry-real-photos {
+    padding: 36px 0 16px;
+  }
+
+  .pantry-real-photos-heading {
+    max-width: 650px;
+    margin-bottom: 18px;
+  }
+
+  .pantry-real-photos-heading h2 {
+    margin: 6px 0;
+    font: 600 clamp(1.65rem, 3vw, 2.25rem)/1.15 var(--serif);
+  }
+
+  .pantry-real-photos-heading > p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .9375rem;
+    line-height: 1.65;
+  }
+
+  .pantry-real-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pantry-real-photo-grid a {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .pantry-real-photo-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+
+  .pantry-real-photo-grid a.is-board img {
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 6px;
+  }
+
+  .pantry-real-photo-grid span {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 10px 12px;
+    font-size: .8125rem;
+    font-weight: 600;
+  }
+
+  .pantry-real-photo-grid a:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+  }
+
+  .pantry-stock-note {
+    margin: 24px 0;
+    padding: 16px 18px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: .9375rem;
+    line-height: 1.65;
+  }
+
+  .pantry-faq {
+    margin: 34px 0 24px;
+    padding: 28px 0 12px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .pantry-faq h2 {
+    margin: 8px 0 18px;
+    font: 600 clamp(1.75rem, 3vw, 2.3rem)/1.12 var(--serif);
+  }
+
+  .pantry-faq-list {
+    border-top: 1px solid var(--border-light);
+  }
+
+  .pantry-faq-list details {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .pantry-faq-list summary {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    padding: 12px 24px 12px 0;
+    cursor: pointer;
+    font: 600 1rem/1.4 var(--sans);
+  }
+
+  .pantry-faq-list details p {
+    max-width: 720px;
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: .9375rem;
+  }
+
+  .pantry-faq-list a {
+    text-underline-offset: 3px;
+    color: var(--accent-green);
+    font-weight: 600;
+  }
+
+  .enquiry-row {
+    margin-top: 24px;
+  }
+
+  .enquiry-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pantry-group[hidden],
+  .pantry-search-status[hidden],
+  .pantry-search-empty[hidden],
+  .pantry-spinner[hidden] {
+    display: none;
+  }
+
+  .pantry-grid-wrap {
+    position: relative;
+  }
+
+  .pantry-grid-wrap.is-updating .pantry-directory,
+  .pantry-grid-wrap.is-updating .rice-varieties-section {
+    opacity: .45;
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .pantry-spinner {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    z-index: 4;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    background: rgba(250, 249, 246, .96);
+    box-shadow: 0 8px 20px rgba(23, 29, 24, .12);
+    pointer-events: none;
+  }
+
+  .pantry-spinner-ring {
+    width: 22px;
+    height: 22px;
+    border: 2.5px solid rgba(66, 39, 25, .16);
+    border-top-color: var(--accent-green);
+    border-radius: 50%;
+    animation: pantrySpin 650ms linear infinite;
+  }
+
+  @keyframes pantrySpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .pantry-search-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: .9375rem;
+  }
+
+  .pantry-search-clear {
+    border: 0;
+    padding: 4px 0;
+    background: transparent;
+    color: var(--accent-green);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .pantry-search-empty {
+    margin: 0 0 18px;
+    padding: 22px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-card);
+  }
+
+  .pantry-search-empty p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: .9375rem;
+  }
+
+  @media (max-width: 960px) {
+    .rice-varieties-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pantry-hero {
+      padding: 24px 0 28px;
+    }
+
+    .pantry-store-card {
+      padding: 18px 16px;
+    }
+
+    .pantry-intro-row,
+    .pantry-group,
+    .rice-varieties-heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .pantry-controls {
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .pantry-inline-search-wrap {
+      flex: 1 0 100%;
+      max-width: 100%;
+    }
+
+    .pantry-inline-search-input,
+    .pantry-inline-clear {
+      min-height: 46px;
+    }
+
+    .pantry-filter-tabs .filter-button,
+    .rice-type-filters .filter-button {
+      min-height: 44px;
+      font-size: .84rem;
+    }
+
+    .pantry-group {
+      padding: 24px 0;
+    }
+
+    .pantry-group-visual {
+      max-width: 560px;
+    }
+
+    .kitchen-cues {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .pantry-cue-btn {
+      min-height: 46px;
+    }
+
+    .pantry-group-actions,
+    .enquiry-row-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
     .pantry-quickview-trigger,
-    .pantry-page .shelf-whatsapp-link { width: 100%; margin: 10px 0 0; }
+    .pantry-page .shelf-whatsapp-link,
+    .enquiry-row-actions .button,
+    .enquiry-row-actions .button-whatsapp {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    .pantry-real-photo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rice-varieties-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .rice-variety-body {
+      padding: 14px;
+    }
+
+    .rice-variety-details,
+    .rice-variety-wa {
+      min-height: 48px;
+    }
+  }
+
+  @media (max-width: 345px) {
+    .rice-variety-actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

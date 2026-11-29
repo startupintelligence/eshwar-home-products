@@ -1388,26 +1388,75 @@ summary:focus-visible,
     grid-template-columns: minmax(0, 1fr);
   }
   .pantry-shelf-nav {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 12px;
-    padding: 0 0 8px;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-card);
+    overflow: hidden;
   }
   .pantry-shelf-nav .pantry-shelf-link {
-    flex: 0 0 84%;
-    scroll-snap-align: center;
+    min-height: 50px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .pantry-shelf-nav .pantry-shelf-link + .pantry-shelf-link {
+    border-top: 1px solid var(--border-light);
+  }
+  .pantry-shelf-nav .pantry-shelf-link:hover,
+  .pantry-shelf-nav .pantry-shelf-link:focus-visible {
+    transform: none;
   }
 }
 
 /* ==========================================================================
-   Floating Round "Contact" Button + Options Menu (Email, Whatsapp, Call Store)
+   Floating Call (Bottom-Left) & Contact/WhatsApp (Bottom-Right) Buttons
    ========================================================================== */
+.contact-call-fab {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: #168243;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(22, 130, 67, 0.3);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), background-color 180ms var(--ease-out), visibility 200ms;
+}
+
+.contact-call-fab:hover {
+  background: #126B37;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.contact-call-fab:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.contact-call-fab.is-footer-visible {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.86) translateY(8px);
+}
+
 .contact-fab-wrap {
   position: fixed;
-  right: max(22px, env(safe-area-inset-right, 0px));
-  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
   z-index: 45;
   display: flex;
   flex-direction: column;
@@ -1423,11 +1472,52 @@ summary:focus-visible,
   transform: scale(0.86) translateY(8px);
 }
 
+.contact-fab-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-fab-prompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(34, 21, 13, 0.14);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.contact-fab-prompt:hover {
+  border-color: #168243;
+  background: var(--bg-page);
+  transform: translateY(-1px);
+}
+
+.contact-fab-prompt:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.contact-fab-wrap.is-open .contact-fab-prompt {
+  display: none;
+}
+
 .contact-fab-menu {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: min(260px, calc(100vw - 32px));
+  width: min(268px, calc(100vw - 32px));
   max-height: calc(100vh - 110px);
   max-height: calc(100dvh - 110px);
   overflow-y: auto;
@@ -1477,6 +1567,10 @@ summary:focus-visible,
   flex-shrink: 0;
 }
 
+.contact-fab-option-icon.is-whatsapp {
+  background: #168243;
+}
+
 .contact-fab-option-copy {
   display: flex;
   flex-direction: column;
@@ -1502,23 +1596,24 @@ summary:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   padding: 0;
-  border: 1.5px solid rgba(226, 183, 91, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.92);
   border-radius: 50%;
-  background: var(--accent-green);
+  background: #168243;
   color: #FFFFFF;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(23, 29, 24, 0.24);
+  flex-shrink: 0;
+  box-shadow: 0 10px 26px rgba(22, 130, 67, 0.3);
   transition: transform 200ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .contact-fab-trigger:hover {
-  background: var(--accent-green-hover);
+  background: #126B37;
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(23, 29, 24, 0.3);
+  box-shadow: 0 14px 30px rgba(22, 130, 67, 0.36);
 }
 
 .contact-fab-trigger:focus-visible {
@@ -1530,6 +1625,10 @@ summary:focus-visible,
   display: none;
 }
 
+.contact-fab-wrap.is-open .contact-fab-trigger {
+  background: var(--accent-green);
+}
+
 .contact-fab-wrap.is-open .contact-fab-trigger .contact-fab-icon-open {
   display: none;
 }
@@ -1539,6 +1638,7 @@ summary:focus-visible,
 }
 
 @media print {
+  .contact-call-fab,
   .contact-fab-wrap {
     display: none !important;
   }
@@ -1754,7 +1854,7 @@ summary:focus-visible,
   left: 20px;
   right: 20px;
   bottom: 20px;
-  z-index: 52;
+  z-index: 75;
   width: min(760px, calc(100% - 40px));
   padding: 18px 20px;
   border: 1px solid var(--border-light);
@@ -1902,7 +2002,7 @@ summary:focus-visible,
   .cookie-banner {
     left: 12px;
     right: 12px;
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
     width: auto;
     padding: 14px 16px;
   }

@@ -6,7 +6,6 @@ import reviewData from "../data/reviews.json";
 import { buildWhatsAppUrl, storeConfig } from "../data/store";
 import { buildGoogleMapsDirectionsUrl } from "../utils/maps.mjs";
 
-import riceImg from "../assets/images/pantry_traditional_rice_1795627178963.jpg";
 import milletsImg from "../assets/images/pantry_whole_millets_1795627178343.jpg";
 import oilsImg from "../assets/images/pantry_cold_pressed_oils_1795627178653.jpg";
 import gheeHoneyImg from "../assets/images/pantry_ghee_honey_1795627179772.jpg";
@@ -49,26 +48,22 @@ const makeCardImage = async (src: ImageMetadata) => {
 };
 
 const [
-  thumbRice,
   thumbOils,
   thumbMillets,
   thumbBadam,
   thumbRagi,
   thumbGhee,
-  cardRice,
   cardMillets,
   cardRagi,
   cardOils,
   cardGhee,
   cardBadam,
 ] = await Promise.all([
-  makeThumb(riceImg),
   makeThumb(oilsImg),
   makeThumb(milletsImg),
   makeThumb(badamImg),
   makeThumb(ragiImg),
   makeThumb(gheeHoneyImg),
-  makeCardImage(riceImg),
   makeCardImage(milletsImg),
   makeCardImage(ragiImg),
   makeCardImage(oilsImg),
@@ -77,7 +72,7 @@ const [
 ]);
 
 const categories = [
-  { title: "Grains & Millets", subtitle: "Siruthaniyam & Rice", item: "grains and millets", image: thumbRice.src },
+  { title: "Grains & Millets", subtitle: "Siruthaniyam & Rice", item: "grains and millets", image: `${base}images/products/rice-millets/Black_Kavuni_Rice-400.webp` },
   { title: "Chekku Oils", subtitle: "Wood-Pressed Purity", item: "cold-pressed oils", image: thumbOils.src },
   { title: "Whole Millets", subtitle: "Thinai, Varagu & Samai", item: "whole millets", image: thumbMillets.src },
   { title: "Dry Fruits & Nuts", subtitle: "Badam, Cashew & Pista", item: "dry fruits and nuts", image: thumbBadam.src },
@@ -89,15 +84,20 @@ const featuredProducts = [
   {
     category: "Heirloom Staples",
     title: "Traditional Rice",
-    image: cardRice.src,
-    srcset: cardRice.srcset,
-    alt: "Representative bowl visual of traditional South Indian heirloom rice varieties",
-    visualType: "Representative Visual",
-    enquiry: "traditional rice varieties",
-    description: "Familiar and heirloom South Indian rice varieties for everyday home meals.",
-    kitchenUse: "Best for: Daily meals, pongal & idli batter",
+    image: `${base}images/products/rice-millets/Poongar_Rice-768.webp`,
+    srcset: `${base}images/products/rice-millets/Poongar_Rice-400.webp 400w, ${base}images/products/rice-millets/Poongar_Rice-768.webp 768w`,
+    alt: "Reddish-brown Poongar rice grains in a wooden bowl beside golden paddy stalks",
+    visualType: "Product Variety Photo",
+    enquiry: "traditional rice varieties such as Black Kavuni, Poongar, and Seeraga Samba",
+    description: "Heirloom and traditional South Indian rice varieties including Black Kavuni, Poongar, Seeraga Samba, Bamboo Rice, Thooyamalli, and Kattuyanam.",
+    kitchenUse: "Best for: Daily meals, biryani, pongal & idli batter",
     meals: ["rice-swap", "breakfast"],
-    items: ["Traditional rice varieties", "Parboiled & raw rice options", "Ask store for current harvest stock"]
+    items: [
+      "Black Kavuni Rice & Karunkuruvai Rice",
+      "Poongar Rice, Kattuyanam & Aruvatham Kuruvai",
+      "Seeraga Samba, Kichili Samba & Thanga Samba",
+      "Bamboo Rice, Garudan Samba, Salem Sanna & Thooyamalli"
+    ]
   },
   {
     category: "Siruthaniyam",
@@ -465,7 +465,7 @@ const sourcingHighlights = [
       </div>
 
       <p class="home-product-note">
-        Includes official Eshwar Home Products pack photographs (Ragi &amp; Badam) alongside representative category visuals. Varieties and pack sizes may vary day to day — message us on WhatsApp to confirm current store stock.
+        Includes official Eshwar Home Products pack photographs (Ragi &amp; Badam), real traditional rice variety photographs (<a href={base + "products/#rice-varieties"}>view all 12 varieties →</a>), and representative category visuals. Varieties and pack sizes may vary day to day — message us on WhatsApp to confirm current store stock.
       </p>
     </div>
   </section>

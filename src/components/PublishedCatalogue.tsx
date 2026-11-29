@@ -78,11 +78,17 @@ export default function PublishedCatalogue() {
 
   if (loading) {
     return (
-      <div className="live-catalogue-loading" role="status" aria-live="polite" aria-busy="true">
-        <p className="live-catalogue-loading-text">Checking recently published store items…</p>
-        <div className="live-catalogue-skeleton">
-          <div className="skeleton-card" aria-hidden="true" />
-          <div className="skeleton-card" aria-hidden="true" />
+      <div className="catalogue-live-block">
+        <div className="catalogue-live-intro">
+          <p className="eyebrow">Store updates</p>
+          <h2>Recently added to the store catalogue</h2>
+        </div>
+        <div className="live-catalogue-loading" role="status" aria-live="polite" aria-busy="true">
+          <p className="live-catalogue-loading-text">Checking recently added store items…</p>
+          <div className="live-catalogue-skeleton">
+            <div className="skeleton-card" aria-hidden="true" />
+            <div className="skeleton-card" aria-hidden="true" />
+          </div>
         </div>
       </div>
     );
@@ -90,15 +96,17 @@ export default function PublishedCatalogue() {
 
   if (errorMessage) {
     return (
-      <div className="live-catalogue-error" role="alert">
-        <p>{errorMessage}</p>
-        <button
-          type="button"
-          className="filter-button live-catalogue-retry"
-          onClick={() => setAttempt((prev) => prev + 1)}
-        >
-          Retry loading items
-        </button>
+      <div className="catalogue-live-block">
+        <div className="live-catalogue-error" role="alert">
+          <p>{errorMessage}</p>
+          <button
+            type="button"
+            className="filter-button live-catalogue-retry"
+            onClick={() => setAttempt((prev) => prev + 1)}
+          >
+            Retry loading items
+          </button>
+        </div>
       </div>
     );
   }
@@ -106,7 +114,13 @@ export default function PublishedCatalogue() {
   if (products.length === 0) return null;
 
   return (
-    <div className="live-catalogue" aria-live="polite">
+    <div className="catalogue-live-block">
+      <div className="catalogue-live-intro">
+        <p className="eyebrow">Store updates</p>
+        <h2>Recently added to the store catalogue</h2>
+        <p>Current additions published by our Perambur store team. Ask on WhatsApp to confirm pack sizes.</p>
+      </div>
+      <div className="live-catalogue" aria-live="polite">
       {products.map((product) => {
         const rawCategory = typeof product.categoryId === "string" ? product.categoryId : "";
         const categoryId = Object.prototype.hasOwnProperty.call(categoryLabels, rawCategory) && rawCategory !== "uncategorized"
@@ -138,6 +152,7 @@ export default function PublishedCatalogue() {
           </article>
         );
       })}
+      </div>
     </div>
   );
 }

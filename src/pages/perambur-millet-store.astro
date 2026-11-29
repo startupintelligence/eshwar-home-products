@@ -173,7 +173,10 @@ const discoverySchema = {
           </article>
         ))}
       </div>
-      <a class="inline-link" href={base + "products/"}>Open the full pantry catalogue <span aria-hidden="true">↗</span></a>
+      <div class="category-links-row">
+        <a class="inline-link" href={base + "products/"}>Open the full pantry catalogue <span aria-hidden="true">↗</span></a>
+        <a class="inline-link" href={base + "products/#rice-varieties"}>See 12 traditional rice variety photos <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -311,6 +314,8 @@ const discoverySchema = {
   .category-row li { display: grid; gap: 3px; padding: 11px 0; border-top: 1px solid var(--border-light); }
   .category-row li strong { color: var(--text-main); font-family: var(--serif); font-size: 1.02rem; font-weight: 500; }
   .category-row li span { color: var(--text-muted); font-size: .875rem; line-height: 1.55; }
+  .category-links-row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+  .category-links-row .inline-link { margin-top: 0; }
   .inline-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; margin-top: 20px; color: var(--accent-green); font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
   .millet-reference-section { padding: clamp(48px, 6vw, 76px) 0; background: var(--bg-subtle); border-block: 1px solid var(--border-light); }
   .millet-table-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: 12px; background: var(--bg-card); }

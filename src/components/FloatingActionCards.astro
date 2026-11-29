@@ -180,10 +180,12 @@ const mapsUrl = storeConfig.mapsUrl;
 
     if (kind === "product") {
       const title = trigger.dataset.ehpTitle || trigger.dataset.quickviewTitle || "Pantry details";
+      const metaEl = dialog.querySelector<HTMLElement>(".ehp-representative-meta");
       const titleEl = document.getElementById("ehp-product-title");
       const descEl = document.getElementById("ehp-product-description");
       const listEl = document.getElementById("ehp-product-items");
       const waLink = document.getElementById("ehp-product-whatsapp") as HTMLAnchorElement | null;
+      if (metaEl) metaEl.textContent = trigger.dataset.ehpMeta || "Representative category visual";
       if (titleEl) titleEl.textContent = title;
       if (descEl) descEl.textContent = trigger.dataset.ehpDescription || trigger.dataset.quickviewDescription || "Ask the store about current varieties and availability.";
       let items: string[] = [];

@@ -97,11 +97,6 @@ const storeSchema = {
 <FloatingActionCards />
 <FloatingContactButton />
 <CookieConsent ga4Id={import.meta.env.PUBLIC_GA4_ID?.trim() || ""} />
-<nav class="mobile-action-bar" aria-label="Quick store actions">
-  <a class="mobile-action-visit" href={storeConfig.mapsUrl} target="_blank" rel="noopener noreferrer">Visit Store ↗</a>
-  <button class="mobile-action-whatsapp" type="button" data-ehp-dialog="enquiry" aria-haspopup="dialog">WhatsApp ↗</button>
-  <a class="mobile-action-call" href={storeConfig.phoneHref}>Call</a>
-</nav>
 <script>
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lowMemoryDevice = "deviceMemory" in navigator && (navigator as Navigator & { deviceMemory?: number }).deviceMemory !== undefined && (navigator as Navigator & { deviceMemory: number }).deviceMemory <= 4;
