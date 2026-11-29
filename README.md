@@ -1,64 +1,276 @@
 # Eshwar Home Products
 
-A static, editorial website for **Eshwar Home Products** in Perambur, Chennai (`119/1, Paddy Field Rd, Chinnaiyan Colony, Perambur, Chennai 600011`). The public website serves as a curated neighbourhood pantry guide and store information portal (not an online e-commerce checkout).
+A static website and store-discovery guide for **Eshwar Home Products**, a neighbourhood food and pantry store in Perambur, Chennai, Tamil Nadu, India.
 
-## Stack
+- **Website:** https://eshwar-home-products.vercel.app/
+- **Repository:** https://github.com/startupintelligence/eshwar-home-products
+- **Store address:** 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011
+- **Phone:** +91 99412 09953
+- **Email:** info.eshwarhomeproducts@gmail.com
+- **Opening hours:** Monday–Saturday, 9:00 AM–9:00 PM; Sunday closed
 
-- **Astro 5** static site generation with Astro image optimization (`astro:assets` / `getImage` generating WebP srcsets)
-- **Consolidated CSS** in `src/styles/brand-system.css` and `src/styles/mobile-responsive.css` (with page-scoped styles in Astro pages)
-- **React 19 islands** (`@astrojs/react`) for the Firestore-backed live catalogue (`PublishedCatalogue`), interactive Google Maps view (`StoreLocationMap`), and client admin portal
-- **Firebase Authentication & Cloud Firestore** for authorised client product publishing
+This is a **store catalogue and discovery website**, not an online shop. Visitors browse categories, check store information, and contact or visit the store. Product availability, prices, and pack sizes must be confirmed with the store.
 
-## Routes
+## What the website includes
 
-- `/` — Home (hero, category strip, featured & filterable pantry collection, store story & community reviews, FAQs, and interactive map)
-- `/products/` — The Pantry (full shelf guide, live client-published catalogue, and pantry search/filter)
-- `/about/` — Our Story
-- `/perambur-millet-store/` — Perambur Millet Store & Tamil–English Siruthaniyam reference table
-- `/kitchen-guides/` & `/blog/` — Kitchen guides and practical Tamil cooking notes
-- `/contact/` — Store contact details, directions, interactive store map, and official social channels
-- `/admin/` — Client product workspace (not indexed)
+- Store home page, business story, contact details, directions, and Google Maps integration with a non-map fallback.
+- Pantry category guide for rice and millets, oils/ghee/dairy, and other pantry essentials.
+- Static category content that remains available when Firebase is not configured or no individual products have been published.
+- A Firestore-backed catalogue for individual products that the client has published.
+- A client workspace at `/admin/` for email/password sign-in, product drafts, editing, publishing, and deleting unpublished drafts.
+- WhatsApp, telephone, email, and store-directions actions.
+- Cookie preferences. Optional Google Analytics is enabled only after the visitor accepts analytics.
+- English-first pages with Tamil business naming and Tamil–English millet reference content.
 
-## Store Configuration & Contacts
+## Technology
 
-Verified store details, WhatsApp helpers, and social media URLs are centralized in `src/data/store.ts`.
+| Area | Implementation |
+| --- | --- |
+| Site framework | Astro 5, static output |
+| Interactive UI | React 19 islands via `@astrojs/react` |
+| Language and tooling | TypeScript, JavaScript, Node.js |
+| Styling | Shared CSS in `src/styles/`, with page-scoped Astro styles |
+| Fonts | Self-hosted Fontsource packages: Plus Jakarta Sans, Fraunces, and Noto Sans Tamil |
+| Catalogue and content | JSON and TypeScript files in `src/data/` |
+| Client publishing | Firebase Authentication and Cloud Firestore |
+| Maps | Google Maps JavaScript API and Google Maps directions links |
+| Hosting | Vercel configuration and GitHub Pages workflow |
+| Tests | Node.js test runner and Firebase Rules Unit Testing |
 
-- **Email**, **WhatsApp**, and **Call Store** actions across pages, header/footer, and the floating `Contact` button read from `src/data/store.ts`.
-- To add or update the store's Facebook page URL, set `PUBLIC_FACEBOOK_URL` in your environment (`.env`) or update `configuredFacebookUrl` in `src/data/store.ts`.
+The site is generated as static HTML. React is used only for interactive areas such as the live catalogue, map, and client workspace.
 
-## Local Development & Verification
+## Website routes
+
+### Public pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Home page, store introduction, pantry highlights, FAQs, and store actions |
+| `/products/` | Pantry category guide and recently published catalogue items |
+| `/about/` | Store story |
+| `/perambur-millet-store/` | Local store information and Tamil–English rice/millet reference content |
+| `/kitchen-guides/` | Kitchen and pantry guidance |
+| `/blog/` | Blog index |
+| `/contact/` | Contact options, store details, and directions |
+| `/privacy-policy/` | Privacy information |
+| `/cookie-policy/` | Cookie and analytics preferences |
+| `/license/` | Website use and content licence |
+
+### Utility and restricted routes
+
+| Route | Purpose |
+| --- | --- |
+| `/admin/` | Client product workspace; marked `noindex, nofollow` |
+| `/preview/theme-121/` | Separate design preview; marked `noindex, nofollow` |
+| `/thank-you/` | Enquiry confirmation page; marked `noindex, nofollow` |
+| `/404.html` | Not-found page |
+| `/robots.txt` | Crawler rules, including the admin and confirmation route exclusions |
+| `/sitemap.xml` | Sitemap for the published public pages |
+
+Machine-readable public resources are also available at `/llms.txt` and `/ai-dataset.json`.
+
+## Repository structure
+
+```text
+.
+├── .github/workflows/deploy.yml   # Build, test, and GitHub Pages deployment
+├── public/
+│   ├── ai-dataset.json            # Machine-readable business and catalogue facts
+│   ├── llms.txt                   # Guidance and facts for AI/search systems
+│   ├── favicon/                   # Browser favicon
+│   ├── icons/                     # App and touch icons
+│   └── images/
+│       ├── brand/                 # Approved brand marks
+│       ├── business/              # Storefront, shop, and map photographs
+│       ├── placeholders/          # Representative category artwork
+│       ├── products/              # Product photographs supplied for the catalogue
+│       └── store/                 # Reserved for approved store photographs
+├── src/
+│   ├── app/config/                # Site-level configuration
+│   ├── assets/images/             # Source images imported and optimized by Astro
+│   ├── components/                # Shared site, map, catalogue, and admin components
+│   ├── data/                      # Store details, category catalogue, review data
+│   ├── features/                  # Notes for portal feature boundaries
+│   ├── layouts/                   # Shared page layout and metadata
+│   ├── pages/                     # File-based website routes
+│   ├── scripts/                   # Browser-side catalogue interactions
+│   ├── services/firebase/         # Firebase client, authentication, and product data
+│   ├── styles/                    # Brand, responsive, story, and admin CSS
+│   ├── types/                     # Shared TypeScript types
+│   └── utils/                     # Cookie, maps, and validation helpers
+├── tests/                         # Validation and Firestore rules tests
+├── astro.config.mjs
+├── firebase.json
+├── firestore.rules
+├── firestore.indexes.json
+├── package.json
+├── package-lock.json
+└── vercel.json
+```
+
+## Content and catalogue data
+
+- `src/data/store.ts` is the main source for the store name, Tamil name, address, phone, WhatsApp, email, hours, map link, and social profiles.
+- `src/data/catalogue.json` defines the three public category groups: **Rice & millets**, **Oils, ghee & dairy**, and **Pantry essentials**.
+- `src/data/reviews.json` currently contains an empty list. The home page therefore shows pantry highlights instead of displaying customer testimonials.
+- `public/ai-dataset.json` and `public/llms.txt` publish business facts, category descriptions, official pages, and availability guidance for discovery systems.
+
+Keep public business facts consistent across these sources and the page content. Do not add unverified health claims, certifications, prices, pack sizes, review quotations, ratings, or stock promises. The catalogue is a guide, not a live inventory guarantee.
+
+## Images and assets
+
+### Website images
+
+- `src/assets/images/` contains source photographs imported by Astro. The home and pantry pages use these images, and Astro's `getImage()` generates responsive WebP variants for the page.
+- `public/images/business/` contains store and map photographs, including responsive WebP versions and original JPEG files.
+- `public/images/brand/` contains the approved emblem and optimized 96px and 400px WebP logo files.
+- `public/images/placeholders/` contains lightweight 4:3 category illustrations. These are representative artwork, not photographs of specific products or proof of current stock.
+- `public/icons/` and `public/favicon/` contain the app, touch, and browser icons.
+
+### Product photographs currently in the repository
+
+The current repository snapshot contains **12 JPEG photographs** in `public/images/products/rice-millets/`:
+
+- Bamboo Rice
+- Black Kavuni Rice
+- Poongar Rice
+- Arupatham Kuruvai Rice
+- Garudan Samba Rice
+- Karunguruvai Rice
+- Kattuyanam Rice
+- Kichili Samba Rice
+- Salem Sanna Rice
+- Seeraga Samba Rice
+- Thanga Samba Rice
+- Thooyamalli Rice
+
+These files are stored as source product assets. **They are not yet referenced by the website components**, so adding a file to this folder alone does not make it appear on the public product page. Product image integration and any image optimization should be handled as a separate reviewed change.
+
+Current product image filenames use a mix of uppercase and lowercase characters and slightly different spellings. Preserve the actual product identity when normalizing filenames; do not rename files until their mapping to the approved English and Tamil product names has been checked.
+
+Recommended locations for future product photographs:
+
+```text
+public/images/products/
+├── rice-millets/
+├── millet-products/
+├── seeds-nuts/
+├── oils-ghee/
+├── dairy-frozen/
+├── pulses-pantry/
+└── honey-herbal/
+```
+
+Create category folders as images arrive. Keep original client-approved photographs. Use optimized derivatives for production pages, with descriptive lowercase filenames and useful alt text. Do not use stock or generated imagery as real store or product photography.
+
+## Client catalogue workspace
+
+The client workspace is a publishing tool, not a media-upload system.
+
+1. The client signs in at `/admin/` using Firebase email and password.
+2. An account must have an active `admin_users/{uid}` document with `active: true` and `role: "products-contact"`.
+3. The client creates a product or edits an existing product as a draft.
+4. The client reviews the details and explicitly publishes the draft.
+5. Publishing writes the public product, removes its draft, and adds an immutable change-history entry in one Firestore batch.
+
+Firestore collections used by the implementation include:
+
+- `admin_users` — authorized client profiles.
+- `products` — published products.
+- `product_drafts` — unpublished product drafts.
+- `categories` — category records.
+- `site_settings` and `site_settings_drafts` — settings records.
+- `change_history` — append-only publishing history.
+
+Public visitors can read published products. Drafts and administrative records are restricted by Firestore rules. Published products cannot be directly deleted through the current rules.
+
+**Image uploads are not enabled.** Firebase Storage is not configured in this project. Under the current setup, approved product photographs are managed in the GitHub repository by Quantora Digital. Store contact details and other public site settings are maintained in source code, not in the client dashboard.
+
+## Local development
+
+Use Node.js 22 and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Run checks and production build:
+The local development server uses port 3000.
 
-```bash
-npm run check
-npm run test:rules
-npm run build
-npm run preview
-```
+### Available commands
 
-The Firestore rules suite uses the local emulator to test public reads, editor permissions, and immutable audit history.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the Astro development server |
+| `npm run check` | Runs Astro and TypeScript checks |
+| `npm run test:validation` | Runs input-validation and utility tests |
+| `npm run test:rules` | Starts the Firestore emulator and runs security-rules tests |
+| `npm run build` | Runs validation tests, Astro checks, and the production build |
+| `npm run preview` | Serves the built site locally |
 
-## Product Content & Asset Optimization
+The Firestore rules tests use the Firebase emulator and the demo project ID `demo-eshwar-home-products`. The `build` script does not run the Firestore rules suite; the GitHub Actions workflow runs that suite as a separate step.
 
-- High-resolution product and pantry assets imported in `.astro` files live in `src/assets/images/` and are processed via `getImage()` into sized WebP assets (`120x120` category thumbnails, `400w` / `800w` product cards).
-- Optimized brand emblems and PWA/favicon icons live in `public/images/brand/` (`96px` and `400px` WebP) and `public/icons/` / `public/favicon/` (`32px`, `180px`, `512px` PNG).
-- Static category fallback visuals in `public/images/placeholders/` remain lightweight WebP files aligned with `src/data/catalogue.json`. Always keep a `4:3` aspect ratio and do not invent prices, stock guarantees, or medical/health claims.
+## Environment variables
 
-## Environment & Deployment
+Copy `.env.example` to `.env` for local configuration.
 
-Configure client environment variables via `.env` (see `.env.example`):
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_FIREBASE_API_KEY` | Firebase web app API key |
+| `PUBLIC_FIREBASE_APP_ID` | Firebase web app ID |
+| `PUBLIC_FIREBASE_AUTH_DOMAIN` | Firebase Authentication domain |
+| `PUBLIC_FIREBASE_PROJECT_ID` | Firebase project ID |
+| `PUBLIC_GA4_ID` | Optional Google Analytics 4 measurement ID |
+| `VITE_GOOGLE_MAPS_API_KEY` | Google Maps browser API key |
+| `PUBLIC_GOOGLE_MAPS_API_KEY` | Alternative supported Google Maps browser API key |
+| `PUBLIC_FACEBOOK_URL` | Optional official Facebook page URL |
 
-- `PUBLIC_FIREBASE_API_KEY`
-- `PUBLIC_FIREBASE_AUTH_DOMAIN`
-- `PUBLIC_FIREBASE_PROJECT_ID`
-- `PUBLIC_FIREBASE_APP_ID`
-- `PUBLIC_GOOGLE_MAPS_API_KEY`
-- `PUBLIC_FACEBOOK_URL` (optional store Facebook page link)
+The Maps component accepts either Maps variable. Restrict browser API keys to the required APIs and approved website referrers in the relevant Google Cloud project.
 
-Only accounts with an active `admin_users/{uid}` Firestore record and `products-contact` role can edit published catalogue items in `/admin/`.
+Variables prefixed with `PUBLIC_` or `VITE_` are exposed to client-side code by the build configuration. They must not contain service-account credentials, private keys, passwords, or other server-only secrets. Firebase web configuration and browser Maps keys are public client configuration and must be protected with Firebase and Google Cloud restrictions.
+
+## SEO, privacy, and security
+
+- Shared metadata, canonical URLs, Open Graph and Twitter card tags, favicon links, and `GroceryStore` structured data are provided by `src/layouts/SiteLayout.astro`.
+- `/sitemap.xml` lists the public indexable pages. Admin, preview, 404, and thank-you pages are excluded from the sitemap; restricted pages also use noindex where applicable.
+- `/robots.txt`, `/llms.txt`, and `/ai-dataset.json` provide crawler guidance and machine-readable business information.
+- Cookie preferences are managed by `CookieConsent.astro`. Optional Google Analytics remains disabled until the visitor accepts analytics.
+- `vercel.json` configures Content Security Policy and additional response security headers for Vercel deployments.
+- Firestore authorization is enforced by `firestore.rules`, not only by the client interface.
+
+Review policy wording and third-party service behavior periodically. A published policy page is not, by itself, a certification or legal-compliance guarantee.
+
+## Deployment
+
+### Vercel
+
+The repository includes `vercel.json` for response security headers. The Astro configuration uses the root path and the canonical site URL `https://eshwar-home-products.vercel.app/` when the Vercel environment is detected.
+
+Configure the required Firebase and optional Maps, Analytics, and Facebook variables in the hosting environment as needed.
+
+### GitHub Pages
+
+`.github/workflows/deploy.yml` runs on pushes and pull requests to `main`, and can also be started manually. It uses Node.js 22 and npm to:
+
+1. Install dependencies with `npm ci`.
+2. Run Astro/TypeScript checks.
+3. Run Firestore security-rules tests.
+4. Run the production build.
+5. Upload and deploy the `dist/` output to GitHub Pages on pushes to `main`.
+
+The Astro configuration applies the `/eshwar-home-products` base path for GitHub Pages builds. The configured project URL is:
+
+https://startupintelligence.github.io/eshwar-home-products/
+
+## Maintenance notes
+
+- Keep `package-lock.json` in sync with `package.json`; CI installs with `npm ci`.
+- Keep the main store details in `src/data/store.ts` consistent with structured data, `public/llms.txt`, and `public/ai-dataset.json`.
+- Confirm product availability, prices, pack sizes, and descriptions with the store before publishing.
+- Do not treat category placeholder artwork as product photography.
+- Do not enable direct media uploads or add Firebase Storage without a separately reviewed change to the hosting and Firebase plan.
+- Keep the theme preview separate from the approved main storefront design until it has been approved.
+
+---
+
+Maintained by **Quantora Digital** for Eshwar Home Products.
