@@ -28,6 +28,9 @@ before(async () => {
     await setDoc(doc(db, "admin_users", "inactive-1"), { active: false, role: "products-contact" });
     await setDoc(doc(db, "products", "published-1"), productData("published-1"));
     await setDoc(doc(db, "product_drafts", "draft-1"), productData("draft-1", "draft"));
+    await setDoc(doc(db, "categories", "grains"), { published: true });
+    await setDoc(doc(db, "site_settings", "public"), { storeName: "Eshwar Home Products" });
+    await setDoc(doc(db, "site_settings_drafts", "public"), { storeName: "Draft" });
   });
 });
 
@@ -123,10 +126,27 @@ test("ordinary and inactive accounts cannot write products", async () => {
   await assertFails(setDoc(doc(inactiveDb, "products", "blocked-2"), productData("blocked-2")));
 });
 
+test("products-contact editors cannot write categories or site settings", async () => {
+  const db = testEnv.authenticatedContext("editor-1").firestore();
+
+  await assertFails(setDoc(doc(db, "categories", "new-category"), { published: true }));
+  await assertFails(updateDoc(doc(db, "categories", "grains"), { published: false }));
+  await assertFails(deleteDoc(doc(db, "categories", "grains")));
+
+  await assertFails(setDoc(doc(db, "site_settings", "new"), { storeName: "Changed" }));
+  await assertFails(updateDoc(doc(db, "site_settings", "public"), { storeName: "Changed" }));
+  await assertFails(deleteDoc(doc(db, "site_settings", "public")));
+
+  await assertFails(setDoc(doc(db, "site_settings_drafts", "new"), { storeName: "Changed" }));
+  await assertFails(updateDoc(doc(db, "site_settings_drafts", "public"), { storeName: "Changed" }));
+  await assertFails(deleteDoc(doc(db, "site_settings_drafts", "public")));
+});
+
 test("audit entries require the signed-in actor and server timestamp", async () => {
   const db = testEnv.authenticatedContext("editor-1").firestore();
   await assertSucceeds(setDoc(doc(db, "change_history", "valid-1"), { actorUid: "editor-1", action: "publish", entityType: "product", entityId: "published-1", summary: "Published a product", createdAt: serverTimestamp() }));
   await assertFails(setDoc(doc(db, "change_history", "spoofed-1"), { actorUid: "someone-else", action: "publish", entityType: "product", entityId: "published-1", summary: "Spoofed actor", createdAt: serverTimestamp() }));
+  await assertFails(setDoc(doc(db, "change_history", "settings-1"), { actorUid: "editor-1", action: "settings_update", entityType: "site_settings", entityId: "public", summary: "Updated site settings", createdAt: serverTimestamp() }));
 });
 
 test("audit history is immutable after creation", async () => {

@@ -14,7 +14,6 @@ const base = import.meta.env.BASE_URL;
         <p>Drop by our neighbourhood pantry on Paddy Field Road to browse our shelves in person, or check today's availability by call or WhatsApp before your visit.</p>
       </div>
       <aside class="contact-hero-card" aria-label="Store information">
-        <p class="contact-hero-rating"><span aria-hidden="true">5.0 ★</span> Rated Neighbourhood Store on Google Maps</p>
         <div class="contact-hero-fact">
           <span>Opening hours</span>
           <strong>{storeConfig.shortHours}</strong>
@@ -65,25 +64,25 @@ const base = import.meta.env.BASE_URL;
         <div class="contact-form-grid">
           <div class="contact-field">
             <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="contact-name-error" placeholder="e.g. Karthik Subramanian" />
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Karthik Subramanian" />
             <p id="contact-name-error" class="contact-field-error" role="alert" hidden></p>
           </div>
 
           <div class="contact-field">
             <label for="contact-phone">Phone number <span aria-hidden="true">*</span></label>
-            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="contact-phone-error" placeholder="e.g. +91 98400 00000" />
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="e.g. +91 98400 00000" />
             <p id="contact-phone-error" class="contact-field-error" role="alert" hidden></p>
           </div>
 
           <div class="contact-field contact-field--full">
             <label for="contact-email">Email address (optional, required only if sending by email)</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="contact-email-error" placeholder="you@example.com" />
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" />
             <p id="contact-email-error" class="contact-field-error" role="alert" hidden></p>
           </div>
 
           <div class="contact-field contact-field--full">
             <label for="contact-message">What would you like to ask about? <span aria-hidden="true">*</span></label>
-            <textarea id="contact-message" name="message" rows="4" maxlength="500" required aria-describedby="contact-message-error" placeholder="e.g. Looking for 2 kg Thinai (foxtail millet) and cold-pressed gingelly oil today."></textarea>
+            <textarea id="contact-message" name="message" rows="4" maxlength="500" required placeholder="e.g. Looking for 2 kg Thinai (foxtail millet) and cold-pressed gingelly oil today."></textarea>
             <p id="contact-message-error" class="contact-field-error" role="alert" hidden></p>
           </div>
         </div>
@@ -147,12 +146,14 @@ const base = import.meta.env.BASE_URL;
       const errEl = document.getElementById(errorId);
       if (msg) {
         input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", errorId);
         if (errEl) {
           errEl.textContent = msg;
           errEl.hidden = false;
         }
       } else {
         input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
         if (errEl) {
           errEl.textContent = "";
           errEl.hidden = true;

@@ -41,8 +41,8 @@ service cloud.firestore {
       return request.resource.data.keys().hasAll(['actorUid', 'action', 'entityType', 'entityId', 'summary', 'createdAt'])
         && request.resource.data.keys().hasOnly(['actorUid', 'action', 'entityType', 'entityId', 'summary', 'createdAt'])
         && request.resource.data.actorUid == request.auth.uid
-        && request.resource.data.action in ['create', 'update', 'delete', 'publish', 'settings_update']
-        && request.resource.data.entityType in ['product', 'site_settings']
+        && request.resource.data.action in ['create', 'update', 'delete', 'publish']
+        && request.resource.data.entityType == 'product'
         && request.resource.data.entityId is string
         && request.resource.data.entityId.size() > 0
         && request.resource.data.summary is string
@@ -75,14 +75,15 @@ service cloud.firestore {
     }
     match /categories/{categoryId} {
       allow read: if resource.data.published == true || isClientEditor();
-      allow create, update, delete: if isClientEditor();
+      allow create, update, delete: if false;
     }
     match /site_settings/{documentId} {
       allow read: if documentId == 'public' || isClientEditor();
-      allow create, update, delete: if isClientEditor();
+      allow create, update, delete: if false;
     }
     match /site_settings_drafts/{documentId} {
-      allow read, create, update, delete: if isClientEditor();
+      allow read: if isClientEditor();
+      allow create, update, delete: if false;
     }
     match /change_history/{changeId} {
       allow read: if isClientEditor();

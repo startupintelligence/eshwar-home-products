@@ -29,7 +29,7 @@ const mapsUrl = storeConfig.mapsUrl;
     <label class="ehp-quantity-label" for="ehp-enquiry-quantity">Quantity or pack size (optional)</label>
     <input id="ehp-enquiry-quantity" name="quantity" type="text" maxlength="80" placeholder="e.g. 1 kg, 2 packs" />
     <label class="ehp-quantity-label" for="ehp-enquiry-phone">Your phone number (optional, for store reply)</label>
-    <input id="ehp-enquiry-phone" name="phone" type="tel" maxlength="20" inputmode="tel" placeholder="e.g. +91 98400 00000" aria-describedby="ehp-enquiry-error" />
+    <input id="ehp-enquiry-phone" name="phone" type="tel" maxlength="20" inputmode="tel" placeholder="e.g. +91 98400 00000" />
     <p id="ehp-enquiry-error" class="ehp-dialog-error" role="alert" hidden></p>
     <div id="ehp-enquiry-success" class="ehp-dialog-success" role="status" aria-live="polite" hidden>
       <p id="ehp-enquiry-success-text"></p>
@@ -92,7 +92,6 @@ const mapsUrl = storeConfig.mapsUrl;
   const closeDialog = (dialog: HTMLDialogElement | null) => {
     if (dialog instanceof HTMLDialogElement && dialog.open) {
       dialog.close();
-      lastDialogTrigger?.focus();
     }
   };
 
@@ -162,9 +161,6 @@ const mapsUrl = storeConfig.mapsUrl;
     });
     dialog.addEventListener("pointercancel", () => {
       pointerStart = null;
-    });
-    dialog.addEventListener("cancel", () => {
-      window.requestAnimationFrame(() => lastDialogTrigger?.focus());
     });
   });
 
@@ -280,11 +276,13 @@ const mapsUrl = storeConfig.mapsUrl;
           error.hidden = false;
         }
         phoneInput?.setAttribute("aria-invalid", "true");
+        phoneInput?.setAttribute("aria-describedby", "ehp-enquiry-error");
         phoneInput?.focus();
         return;
       }
     }
     phoneInput?.removeAttribute("aria-invalid");
+    phoneInput?.removeAttribute("aria-describedby");
 
     if (error) {
       error.hidden = true;
@@ -326,7 +324,8 @@ const mapsUrl = storeConfig.mapsUrl;
 
 <style is:global>
 .ehp-floating-card{width:min(480px,calc(100vw - 28px));max-width:480px;max-height:min(82vh,720px);max-height:min(82dvh,720px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto;padding:26px;border:1px solid var(--border-light);border-radius:12px;background:#FFFFFF;color:var(--text-main);box-shadow:0 20px 50px rgba(34,21,13,.18)}
-.ehp-floating-card::backdrop{background:rgba(34,21,13,.54)}
+.ehp-floating-card:modal{overscroll-behavior:contain}
+.ehp-floating-card::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(34,21,13,.54)}
 .ehp-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .ehp-dialog-top .eyebrow{margin:0;color:var(--accent-green);font-size:.8125rem;font-weight:600;letter-spacing:.02em;text-transform:none}
 .ehp-dialog-close{display:grid;width:44px;height:44px;flex:0 0 44px;place-items:center;border:1px solid var(--border-light);border-radius:8px;background:var(--bg-page);color:var(--text-main);font-size:1.4rem;cursor:pointer}
