@@ -1,4 +1,4 @@
-export type RiceGroup = "red" | "white-samba" | "black-forest";
+export type RiceGroup = "red" | "white-samba" | "black-forest" | "millets";
 
 export interface RiceVariety {
   id: string;
@@ -9,15 +9,28 @@ export interface RiceVariety {
   cues: string[];
   alt: string;
   jpeg: string;
-  webpSmall: string;
-  webpSmallWidth: number;
-  webpLarge: string;
-  webpLargeWidth: number;
+  webpSmall?: string;
+  webpSmallWidth?: number;
+  webpLarge?: string;
+  webpLargeWidth?: number;
+  width: number;
+  height: number;
+}
+
+export interface AvalFlakeVariety {
+  id: string;
+  name: string;
+  tamilName: string;
+  note: string;
+  cues: string[];
+  alt: string;
+  jpeg: string;
   width: number;
   height: number;
 }
 
 const RICE_DIR = "images/products/rice-millets/";
+const AVAL_DIR = "images/products/aval-flakes/";
 
 export const traditionalRiceVarieties: RiceVariety[] = [
   {
@@ -259,5 +272,288 @@ export const traditionalRiceVarieties: RiceVariety[] = [
     webpLargeWidth: 554,
     width: 554,
     height: 416,
+  },
+  {
+    id: "iluppai-poo-samba",
+    name: "Iluppai Poo Samba Rice",
+    group: "white-samba",
+    groupLabel: "White & Samba",
+    note: "Classic unpolished Tamil samba rice with a mild earthy aroma, suited for daily steamed rice and pongal.",
+    cues: [
+      "Traditional unpolished Tamil samba rice",
+      "Well suited for everyday meals and light kanji",
+      "Ask the counter team for current bag sizes",
+    ],
+    alt: "Unpolished pale golden-brown Iluppai Poo Samba rice mounded in a round terracotta bowl",
+    jpeg: `${RICE_DIR}Iluppai_Poo_Samba.jpeg`,
+    width: 1600,
+    height: 1205,
+  },
+  {
+    id: "hand-pounded-rice",
+    name: "Hand-Pounded Rice",
+    group: "white-samba",
+    groupLabel: "White & Samba",
+    note: "Unpolished hand-pounded rice (Kaikuthal Arisi) retaining its natural bran layer for hearty everyday meals.",
+    cues: [
+      "Traditional Kaikuthal hand-pounded rice",
+      "Retains natural bran for filling home meals",
+      "Confirm pack availability on WhatsApp before visiting",
+    ],
+    alt: "Tan unpolished hand-pounded rice grains in a carved round wooden bowl on wooden boards",
+    jpeg: `${RICE_DIR}hand_pounded_rice.jpeg`,
+    width: 502,
+    height: 398,
+  },
+  {
+    id: "kerala-matta-rice",
+    name: "Kerala Matta Rice",
+    group: "red",
+    groupLabel: "Red Rice",
+    note: "Plump parboiled Rosematta rice grains with a rich earthy flavour, ideal for curries, avial, and traditional meals.",
+    cues: [
+      "Parboiled Palakkadan Rosematta red rice",
+      "Stands up well to sambar, rasam, and thick gravies",
+      "Ask the Perambur counter team for available pack weights",
+    ],
+    alt: "Plump reddish-tan Kerala Matta parboiled rice heaped in a dark bowl with a white scoop",
+    jpeg: `${RICE_DIR}kerala_matta_rice.jpeg`,
+    width: 1600,
+    height: 1580,
+  },
+  {
+    id: "red-millet-rice",
+    name: "Red Rice Variety",
+    group: "red",
+    groupLabel: "Red Rice",
+    note: "Long-grained unpolished red rice stocked for daily meals, kanji, and idli-dosa batter soaking.",
+    cues: [
+      "Unpolished deep reddish-brown long grains",
+      "Great for everyday steamed rice and batter blends",
+      "Message on WhatsApp to confirm today's batch",
+    ],
+    alt: "Deep reddish-brown unpolished red rice grains in a dark ceramic dish and scattered across a slate surface",
+    jpeg: `${RICE_DIR}red_millet_rice.jpeg`,
+    width: 479,
+    height: 640,
+  },
+  {
+    id: "thinai-millet",
+    name: "Thinai (Foxtail Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Golden yellow foxtail millet grains suited for rice swaps, pongal, upma, and sweet paniyaram.",
+    cues: [
+      "Whole unpolished Foxtail Millet (Thinai)",
+      "Popular for daily rice replacement, upma, and pongal",
+      "Ask the store team for current 500g and 1kg options",
+    ],
+    alt: "Golden yellow Thinai foxtail millet grains spilling from an earthen clay pot onto a dark background",
+    jpeg: `${RICE_DIR}Thinai_rice.jpeg`,
+    width: 500,
+    height: 500,
+  },
+  {
+    id: "varagu-kodo-millet",
+    name: "Varagu (Kodo Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Warm golden Kodo millet grains widely used in South Indian khichdi, lemon millet, and steamed tiffin.",
+    cues: [
+      "Whole Kodo Millet (Varagu) grains",
+      "Light texture suited for khichdi, pulao, and tamarind rice",
+      "Confirm available pack sizes with our counter team",
+    ],
+    alt: "Golden Kodo millet (Varagu) grains heaped in a dark wooden scoop on stone slate",
+    jpeg: `${RICE_DIR}kodo_Millet_rice.jpeg`,
+    width: 1000,
+    height: 1000,
+  },
+  {
+    id: "samai-little-millet",
+    name: "Samai (Little Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Delicate cream-toned Little millet that cooks softly like rice for daily sambar, curd rice, or biryani.",
+    cues: [
+      "Fine whole Little Millet (Samai)",
+      "Soft grain texture well suited for curd and sambar meals",
+      "Message on WhatsApp to check today's fresh packs",
+    ],
+    alt: "Cream-yellow Samai little millet grains heaped inside a dark clay bowl",
+    jpeg: `${RICE_DIR}samai_rice.jpeg`,
+    width: 500,
+    height: 500,
+  },
+  {
+    id: "kuthiraivali-barnyard-millet",
+    name: "Kuthiraivali (Barnyard Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Quick-cooking pearly Barnyard millet grains ideal for soft pongal, upma, and light everyday rice bowls.",
+    cues: [
+      "Clean whole Barnyard Millet (Kuthiraivali)",
+      "Fast cooking time for daily breakfasts and pongal",
+      "Ask our Perambur team about pack options",
+    ],
+    alt: "Pale cream Kuthiraivali barnyard millet grains in a clay bowl beside millet stalks and striped kitchen cloth",
+    jpeg: `${RICE_DIR}Barnyard_rice.jpeg`,
+    width: 554,
+    height: 554,
+  },
+  {
+    id: "ragi-finger-millet",
+    name: "Ragi (Finger Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Deep reddish-brown whole Finger millet grains for home milling, sprouting, porridge, and ragi dosa.",
+    cues: [
+      "Whole Ragi / Kezhvaragu grains",
+      "Ideal for soaking, sprouting, malt, and fresh flour milling",
+      "Stocked in-store in everyday family pack weights",
+    ],
+    alt: "Deep reddish-brown Ragi finger millet grains mounded with a wooden scoop on a white backdrop",
+    jpeg: `${RICE_DIR}Finger_millet.jpeg`,
+    width: 894,
+    height: 758,
+  },
+  {
+    id: "kambu-pearl-millet",
+    name: "Kambu (Pearl Millet)",
+    group: "millets",
+    groupLabel: "Whole Millets",
+    note: "Earthy green-grey Pearl millet grains traditionally used for cooling kambu koozh, dosai, and adai.",
+    cues: [
+      "Whole Kambu / Bajra pearl millet grains",
+      "Classic staple for summer kambu koozh, kanji, and adai",
+      "Ask the counter team for clean whole grain packs",
+    ],
+    alt: "Pale grey-green Kambu pearl millet grains spilling from a woven bamboo basket beside millet stalks",
+    jpeg: `${RICE_DIR}pearl_millet.jpeg`,
+    width: 500,
+    height: 500,
+  },
+];
+
+export const avalFlakesVarieties: AvalFlakeVariety[] = [
+  {
+    id: "cholam-aval",
+    name: "Cholam Aval (Sorghum Flakes)",
+    tamilName: "சோள அவல் · Quick Tiffin",
+    note: "Crisp golden flakes rolled from white sorghum (Cholam) for quick upma, poha, and roasted teatime mixtures.",
+    cues: [
+      "Rolled from whole Cholam (Sorghum)",
+      "Rinses quickly for savoury poha or toasted snacks",
+      "Ask our Perambur team for fresh pouch sizes",
+    ],
+    alt: "Golden Cholam Aval sorghum flakes in a carved wooden bowl with whole white sorghum grains behind",
+    jpeg: `${AVAL_DIR}Cholam_Aval_(Sorghum_Flakes).jpeg`,
+    width: 1312,
+    height: 1199,
+  },
+  {
+    id: "kambu-aval",
+    name: "Kambu Aval (Pearl Millet Flakes)",
+    tamilName: "கம்பு அவல் · Quick Tiffin",
+    note: "Earthy green-beige flattened pearl millet flakes suited for warm spiced poha or jaggery milk aval.",
+    cues: [
+      "Rolled from whole Kambu (Pearl Millet)",
+      "Prepares in minutes for morning or evening tiffin",
+      "Message on WhatsApp to confirm batch stock",
+    ],
+    alt: "Soft sage-beige Kambu Aval pearl millet flakes in a wooden bowl with pearl millet stalks behind",
+    jpeg: `${AVAL_DIR}Kambu_Aval.jpeg`,
+    width: 1229,
+    height: 1280,
+  },
+  {
+    id: "kothumai-aval",
+    name: "Kothumai Aval (Wheat Flakes)",
+    tamilName: "கோதுமை அவல் · Quick Tiffin",
+    note: "Wholesome toasted whole wheat flakes for hearty breakfast bowls, warm porridge, and spiced aval.",
+    cues: [
+      "Rolled from whole wheat kernels",
+      "Soft chew for sweet milk aval or vegetable upma",
+      "Ask our counter team for current pack weights",
+    ],
+    alt: "Warm golden Kothumai Aval wheat flakes in a wooden bowl beside whole wheat grains and stalks",
+    jpeg: `${AVAL_DIR}Kothumai(Wheat)_Aval.jpeg`,
+    width: 1229,
+    height: 1280,
+  },
+  {
+    id: "kuthiraivaali-aval",
+    name: "Kuthiraivaali Aval (Barnyard Millet Flakes)",
+    tamilName: "குதிரைவாலி அவல் · Quick Tiffin",
+    note: "Light cream flattened barnyard millet flakes that soften effortlessly for upma, payasam, and tiffin mixes.",
+    cues: [
+      "Rolled from Barnyard Millet (Kuthiraivali)",
+      "Light and fast-soaking for everyday home tiffin",
+      "Check stock availability on WhatsApp before visiting",
+    ],
+    alt: "Pale cream Kuthiraivaali Aval barnyard millet flakes heaped in a wooden bowl on burlap",
+    jpeg: `${AVAL_DIR}Kuthiraivaali_Aval_(Barnyard_Millet_Flakes).jpeg`,
+    width: 1312,
+    height: 1199,
+  },
+  {
+    id: "ragi-aval",
+    name: "Ragi Aval (Finger Millet Flakes)",
+    tamilName: "ராகி அவல் · Quick Tiffin",
+    note: "Rich russet-brown flattened finger millet flakes loved for sweet jaggery-coconut aval and crunchy mixtures.",
+    cues: [
+      "Rolled from whole Ragi (Finger Millet)",
+      "Delicious tossed with grated coconut and jaggery or spiced onion",
+      "Stocked in clean sealed pantry pouches",
+    ],
+    alt: "Rich brown Ragi Aval finger millet flakes in a wooden bowl with whole dark red ragi grains behind",
+    jpeg: `${AVAL_DIR}Ragi_Aval.jpeg`,
+    width: 1312,
+    height: 1199,
+  },
+  {
+    id: "saamai-aval",
+    name: "Saamai Aval (Little Millet Flakes)",
+    tamilName: "சாமை அவல் · Quick Tiffin",
+    note: "Delicate golden-cream little millet flakes suited for mild lemon aval, curd aval, or sweet payasam.",
+    cues: [
+      "Rolled from whole Saamai (Little Millet)",
+      "Gentle flavour great for kids' tiffin and light dinners",
+      "Ask our Perambur store team about today's packs",
+    ],
+    alt: "Cream-gold Saamai Aval little millet flakes filled in a wooden bowl beside little millet panicles",
+    jpeg: `${AVAL_DIR}Saamai_Aval_(Little_Millet_Flakes).jpeg`,
+    width: 1312,
+    height: 1199,
+  },
+  {
+    id: "thinai-aval",
+    name: "Thinai Aval (Foxtail Millet Flakes)",
+    tamilName: "தினை அவல் · Quick Tiffin",
+    note: "Vibrant golden foxtail millet flakes ideal for festive sweet aval, savoury poha, and roasted snacks.",
+    cues: [
+      "Rolled from whole Thinai (Foxtail Millet)",
+      "Cooks cleanly without turning mushy when rinsed briefly",
+      "Confirm current availability with the store team",
+    ],
+    alt: "Golden yellow Thinai Aval foxtail millet flakes in a carved wooden bowl with foxtail millet stalks",
+    jpeg: `${AVAL_DIR}Thinai_Aval_(Foxtail_Millet _Flakes).jpeg`,
+    width: 1312,
+    height: 1199,
+  },
+  {
+    id: "varagu-aval",
+    name: "Varagu Aval (Kodo Millet Flakes)",
+    tamilName: "வரகு அவல் · Quick Tiffin",
+    note: "Nutty golden-tan kodo millet flakes suited for traditional South Indian aval upma and teatime mixtures.",
+    cues: [
+      "Rolled from whole Varagu (Kodo Millet)",
+      "Holds crisp texture for roasted savoury chivda mixes",
+      "Message on WhatsApp to check today's pack options",
+    ],
+    alt: "Warm golden-tan Varagu Aval kodo millet flakes heaped in a wooden bowl on jute cloth",
+    jpeg: `${AVAL_DIR}Varagu_Aval_(Kodo_Millet_Flakes ).jpeg`,
+    width: 1312,
+    height: 1199,
   },
 ];

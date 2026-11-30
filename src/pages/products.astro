@@ -4,7 +4,7 @@ import { getImage } from "astro:assets";
 import catalogue from "../data/catalogue.json";
 import PublishedCatalogue from "../components/PublishedCatalogue";
 import { buildWhatsAppUrl, storeConfig } from "../data/store";
-import { traditionalRiceVarieties } from "../data/riceVarieties";
+import { traditionalRiceVarieties, avalFlakesVarieties } from "../data/riceVarieties";
 import oilsImg from "../assets/images/pantry_cold_pressed_oils_1795627178653.jpg";
 import ragiImg from "../assets/images/ESH_Ragi_Pack.jpeg";
 import badamImg from "../assets/images/ESH_Badam_Pack.jpeg";
@@ -128,10 +128,10 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
   <section class="section container pantry-page">
     <div class="pantry-intro-row">
       <div>
-        <p class="eyebrow">Three familiar shelves · 12 traditional rice varieties</p>
+        <p class="eyebrow">Three familiar shelves · 22 rice &amp; millet varieties · 8 Aval flakes</p>
         <h2>Find a place to start.</h2>
       </div>
-      <p>Jump straight to a shelf, filter by category, or search for any grain, rice variety, oil, or pantry staple.</p>
+      <p>Jump straight to a shelf, filter by category, or search for any heirloom rice, Siruthaniyam millet, Aval flake, oil, or pantry staple.</p>
     </div>
 
     <nav class="pantry-shelf-nav" aria-label="Jump to a pantry shelf">
@@ -147,7 +147,14 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
       <a class="pantry-shelf-link" href="#rice-varieties">
         <span class="pantry-shelf-link-copy">
           <small>04</small>
-          <strong>12 Rice Varieties</strong>
+          <strong>22 Rice &amp; Millets</strong>
+        </span>
+        <span aria-hidden="true">↘</span>
+      </a>
+      <a class="pantry-shelf-link" href="#aval-flakes">
+        <span class="pantry-shelf-link-copy">
+          <small>05</small>
+          <strong>8 Aval &amp; Flakes</strong>
         </span>
         <span aria-hidden="true">↘</span>
       </a>
@@ -157,17 +164,18 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
       <div class="pantry-filter-tabs" role="group" aria-label="Filter by pantry shelf">
         <button class="filter-button" type="button" data-pantry-filter="all" aria-pressed="true">All Pantry</button>
         <button class="filter-button" type="button" data-pantry-filter="grains" aria-pressed="false">Rice &amp; Millets</button>
-        <button class="filter-button" type="button" data-pantry-filter="rice" aria-pressed="false">12 Rice Varieties</button>
+        <button class="filter-button" type="button" data-pantry-filter="rice" aria-pressed="false">22 Rice &amp; Millets</button>
+        <button class="filter-button" type="button" data-pantry-filter="aval" aria-pressed="false">8 Aval &amp; Flakes</button>
         <button class="filter-button" type="button" data-pantry-filter="oils" aria-pressed="false">Chekku Oils &amp; Dairy</button>
         <button class="filter-button" type="button" data-pantry-filter="pantry" aria-pressed="false">Snacks &amp; Pantry</button>
       </div>
       <div class="pantry-inline-search-wrap">
-        <label class="sr-only" for="pantry-inline-search">Search pantry items and rice varieties</label>
+        <label class="sr-only" for="pantry-inline-search">Search pantry items, rice varieties and Aval flakes</label>
         <input
           id="pantry-inline-search"
           class="pantry-inline-search-input"
           type="search"
-          placeholder="Search kavuni, poongar, ragi, oils..."
+          placeholder="Search kavuni, thinai, ragi aval, oils..."
           autocomplete="off"
         />
         <button class="pantry-inline-clear" type="button" id="pantry-inline-clear" hidden aria-label="Clear pantry search">Clear</button>
@@ -199,7 +207,8 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
             const cues = shelf?.cues ?? group.items.map((item) => item.title);
             const occasions = shelf?.occasions ?? [];
             const riceNames = group.id === "grains" ? traditionalRiceVarieties.map((item) => item.name).join(" ") : "";
-            const searchText = `${categoryName} ${group.eyebrow} ${shelf?.intro ?? group.description} ${cues.join(" ")} ${occasions.join(" ")} ${riceNames}`.toLowerCase();
+            const avalNames = group.id === "pantry" ? avalFlakesVarieties.map((item) => `${item.name} ${item.tamilName}`).join(" ") : "";
+            const searchText = `${categoryName} ${group.eyebrow} ${shelf?.intro ?? group.description} ${cues.join(" ")} ${occasions.join(" ")} ${riceNames} ${avalNames}`.toLowerCase();
             const message = `Hello Eshwar Home Products, please help me check today's stock for ${categoryName}.`;
             const shelfVisual = shelfImages[group.id];
             return (
@@ -269,7 +278,10 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                     </a>
                   </div>
                   {group.id === "grains" && (
-                    <p class="rice-shelf-jump"><a href="#rice-varieties">Browse all 12 traditional rice photographs ↓</a></p>
+                    <p class="rice-shelf-jump"><a href="#rice-varieties">Browse all 22 rice &amp; millet photographs ↓</a></p>
+                  )}
+                  {group.id === "pantry" && (
+                    <p class="rice-shelf-jump"><a href="#aval-flakes">Browse all 8 Aval &amp; millet flakes photographs ↓</a></p>
                   )}
                 </div>
               </section>
@@ -281,23 +293,24 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
       <section class="rice-varieties-section" id="rice-varieties" aria-labelledby="rice-varieties-title">
         <div class="rice-varieties-heading">
           <div>
-            <p class="eyebrow">Traditional Rice Collection · 12 Varieties</p>
-            <h2 id="rice-varieties-title">Traditional &amp; heirloom rice varieties.</h2>
+            <p class="eyebrow">Traditional Rice &amp; Millets · 22 Varieties</p>
+            <h2 id="rice-varieties-title">Traditional rice &amp; whole Siruthaniyam millets.</h2>
           </div>
-          <p>Browse our 12 traditional rice photographs below, then visit our Perambur store or message on WhatsApp to confirm today's harvest stock and pack sizes.</p>
+          <p>Browse our 16 traditional rice varieties and 6 whole Siruthaniyam millets below, then visit our Perambur store or message on WhatsApp to confirm today's harvest stock and pack sizes.</p>
         </div>
 
-        <div class="rice-type-filters" role="group" aria-label="Filter traditional rice by grain type">
-          <button class="filter-button" type="button" data-rice-group-filter="all" aria-pressed="true">All 12 Varieties</button>
-          <button class="filter-button" type="button" data-rice-group-filter="red" aria-pressed="false">Red Rice (3)</button>
-          <button class="filter-button" type="button" data-rice-group-filter="white-samba" aria-pressed="false">White &amp; Samba (6)</button>
+        <div class="rice-type-filters" role="group" aria-label="Filter traditional rice and millets by grain type">
+          <button class="filter-button" type="button" data-rice-group-filter="all" aria-pressed="true">All 22 Varieties</button>
+          <button class="filter-button" type="button" data-rice-group-filter="red" aria-pressed="false">Red Rice (5)</button>
+          <button class="filter-button" type="button" data-rice-group-filter="white-samba" aria-pressed="false">White &amp; Samba (8)</button>
           <button class="filter-button" type="button" data-rice-group-filter="black-forest" aria-pressed="false">Dark &amp; Forest (3)</button>
+          <button class="filter-button" type="button" data-rice-group-filter="millets" aria-pressed="false">Whole Millets (6)</button>
         </div>
 
         <div class="rice-varieties-grid" id="rice-varieties-grid">
           {traditionalRiceVarieties.map((variety) => {
             const waUrl = buildWhatsAppUrl(`Hello Eshwar Home Products, please help me check today's stock and pack sizes for ${variety.name}.`);
-            const varietySearchText = `${variety.name} ${variety.groupLabel} ${variety.note} ${variety.cues.join(" ")} traditional rice varieties`.toLowerCase();
+            const varietySearchText = `${variety.name} ${variety.groupLabel} ${variety.note} ${variety.cues.join(" ")} traditional rice millets siruthaniyam`.toLowerCase();
             return (
               <article
                 class="rice-variety-card"
@@ -307,21 +320,32 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                 data-search-text={varietySearchText}
               >
                 <div class="rice-variety-media">
-                  <picture>
-                    <source
-                      type="image/webp"
-                      srcset={`${import.meta.env.BASE_URL}${variety.webpSmall} ${variety.webpSmallWidth}w, ${import.meta.env.BASE_URL}${variety.webpLarge} ${variety.webpLargeWidth}w`}
-                      sizes="(max-width: 560px) 100vw, (max-width: 960px) 46vw, 360px"
-                    />
+                  {variety.webpSmall && variety.webpLarge ? (
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset={encodeURI(`${import.meta.env.BASE_URL}${variety.webpSmall}`) + ` ${variety.webpSmallWidth}w, ` + encodeURI(`${import.meta.env.BASE_URL}${variety.webpLarge}`) + ` ${variety.webpLargeWidth}w`}
+                        sizes="(max-width: 560px) 100vw, (max-width: 960px) 46vw, 360px"
+                      />
+                      <img
+                        src={encodeURI(`${import.meta.env.BASE_URL}${variety.jpeg}`)}
+                        alt={variety.alt}
+                        width={variety.width}
+                        height={variety.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  ) : (
                     <img
-                      src={`${import.meta.env.BASE_URL}${variety.jpeg}`}
+                      src={encodeURI(`${import.meta.env.BASE_URL}${variety.jpeg}`)}
                       alt={variety.alt}
                       width={variety.width}
                       height={variety.height}
                       loading="lazy"
                       decoding="async"
                     />
-                  </picture>
+                  )}
                 </div>
                 <div class="rice-variety-body">
                   <p class="rice-variety-kicker">{variety.groupLabel}</p>
@@ -333,7 +357,7 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                       type="button"
                       data-ehp-dialog="product"
                       data-ehp-title={variety.name}
-                      data-ehp-meta="Traditional rice variety photograph"
+                      data-ehp-meta={variety.groupLabel}
                       data-ehp-description={variety.note}
                       data-ehp-items={JSON.stringify(variety.cues)}
                       aria-haspopup="dialog"
@@ -346,6 +370,70 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Check ${variety.name} availability on WhatsApp`}
+                    >
+                      Check stock <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="aval-flakes-section" id="aval-flakes" aria-labelledby="aval-flakes-title">
+        <div class="rice-varieties-heading">
+          <div>
+            <p class="eyebrow">Aval · Flattened Millet &amp; Wheat Flakes (8 Varieties)</p>
+            <h2 id="aval-flakes-title">Millet &amp; wheat Aval flakes for quick home tiffin.</h2>
+          </div>
+          <p>Traditional rolled millet and whole wheat flakes (Aval / Poha) for quick morning upma, porridge, sweet jaggery aval, and crunchy roasted snacks.</p>
+        </div>
+
+        <div class="rice-varieties-grid" id="aval-flakes-grid">
+          {avalFlakesVarieties.map((flake) => {
+            const waUrl = buildWhatsAppUrl(`Hello Eshwar Home Products, please help me check today's stock and pack sizes for ${flake.name}.`);
+            const flakeSearchText = `${flake.name} ${flake.tamilName} ${flake.note} ${flake.cues.join(" ")} aval poha flakes flattened millet`.toLowerCase();
+            return (
+              <article
+                class="rice-variety-card"
+                id={`aval-${flake.id}`}
+                data-aval-search-item
+                data-search-text={flakeSearchText}
+              >
+                <div class="rice-variety-media">
+                  <img
+                    src={encodeURI(`${import.meta.env.BASE_URL}${flake.jpeg}`)}
+                    alt={flake.alt}
+                    width={flake.width}
+                    height={flake.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="rice-variety-body">
+                  <p class="rice-variety-kicker">{flake.tamilName}</p>
+                  <h3>{flake.name}</h3>
+                  <p class="rice-variety-note">{flake.note}</p>
+                  <div class="rice-variety-actions">
+                    <button
+                      class="rice-variety-details"
+                      type="button"
+                      data-ehp-dialog="product"
+                      data-ehp-title={flake.name}
+                      data-ehp-meta={flake.tamilName}
+                      data-ehp-description={flake.note}
+                      data-ehp-items={JSON.stringify(flake.cues)}
+                      aria-haspopup="dialog"
+                    >
+                      View details
+                    </button>
+                    <a
+                      class="rice-variety-wa"
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Check ${flake.name} availability on WhatsApp`}
                     >
                       Check stock <span aria-hidden="true">↗</span>
                     </a>
@@ -407,6 +495,8 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
   const pantryDirectory = document.getElementById("pantry-shelves");
   const riceCards = document.querySelectorAll<HTMLElement>("[data-rice-search-item]");
   const riceSection = document.getElementById("rice-varieties");
+  const avalCards = document.querySelectorAll<HTMLElement>("[data-aval-search-item]");
+  const avalSection = document.getElementById("aval-flakes");
   const pantryStatus = document.getElementById("pantry-search-status");
   const pantryStatusText = document.getElementById("pantry-search-text");
   const pantryEmpty = document.getElementById("pantry-search-empty");
@@ -449,6 +539,7 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
     const query = activeQuery.trim().toLowerCase();
     let visibleShelves = 0;
     let visibleRice = 0;
+    let visibleAval = 0;
 
     pantryShelves.forEach((shelf) => {
       const groupId = shelf.dataset.group ?? "";
@@ -486,6 +577,24 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
       riceSection.hidden = hideRiceSection;
     }
 
+    const avalSectionAllowed =
+      activeShelfFilter === "all" ||
+      activeShelfFilter === "aval" ||
+      activeShelfFilter === "pantry";
+
+    avalCards.forEach((card) => {
+      const text = card.dataset.searchText ?? "";
+      const matchesQuery = !query || text.includes(query);
+      const visible = avalSectionAllowed && matchesQuery;
+      card.hidden = !visible;
+      if (visible) visibleAval += 1;
+    });
+
+    if (avalSection) {
+      const hideAvalSection = !avalSectionAllowed || visibleAval === 0;
+      avalSection.hidden = hideAvalSection;
+    }
+
     const hasActiveControls =
       Boolean(query) || activeShelfFilter !== "all" || activeRiceGroup !== "all";
 
@@ -494,8 +603,9 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
         pantryStatus.hidden = false;
         const parts: string[] = [];
         if (visibleShelves > 0) parts.push(`${visibleShelves} ${visibleShelves === 1 ? "shelf" : "shelves"}`);
-        if (visibleRice > 0) parts.push(`${visibleRice} rice ${visibleRice === 1 ? "variety" : "varieties"}`);
-        const summary = parts.length ? parts.join(" and ") : "0 items";
+        if (visibleRice > 0) parts.push(`${visibleRice} rice & millet ${visibleRice === 1 ? "variety" : "varieties"}`);
+        if (visibleAval > 0) parts.push(`${visibleAval} Aval ${visibleAval === 1 ? "variety" : "varieties"}`);
+        const summary = parts.length ? parts.join(", ") : "0 items";
         pantryStatusText.textContent = query
           ? `Showing ${summary} matching "${activeQuery.trim()}"`
           : `Showing ${summary}`;
@@ -505,10 +615,10 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
     }
 
     if (pantryEmpty && pantryEmptyText) {
-      if (visibleShelves === 0 && visibleRice === 0) {
+      if (visibleShelves === 0 && visibleRice === 0 && visibleAval === 0) {
         pantryEmpty.hidden = false;
         pantryEmptyText.textContent = query
-          ? `No pantry shelves or rice varieties matched "${activeQuery.trim()}". Try millets, kavuni, seeraga, poongar, oils, ghee, or nuts.`
+          ? `No pantry items matched "${activeQuery.trim()}". Try kavuni, thinai, ragi aval, cholam, oils, ghee, or nuts.`
           : "No items match the current filter selection.";
       } else {
         pantryEmpty.hidden = true;
@@ -619,10 +729,10 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
     line-height: 1.7;
   }
 
-  /* Balanced 4-column desktop / 2x2 tablet / hairline vertical stack mobile jump index */
+  /* Balanced 5-column desktop / auto-fit tablet / hairline vertical stack mobile jump index */
   .pantry-shelf-nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
     margin: 0 0 22px;
   }
@@ -675,9 +785,9 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
     line-height: 1.25;
   }
 
-  @media (max-width: 1024px) and (min-width: 769px) {
+  @media (max-width: 1120px) and (min-width: 769px) {
     .pantry-shelf-nav {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     }
   }
 
@@ -997,13 +1107,15 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
     text-underline-offset: 4px;
   }
 
-  /* Traditional Rice Collection (12 Varieties) */
-  .rice-varieties-section {
+  /* Traditional Rice & Millets (22) and Aval Flakes (8) Collections */
+  .rice-varieties-section,
+  .aval-flakes-section {
     padding: 38px 0 26px;
     border-bottom: 1px solid var(--border-light);
   }
 
   .rice-varieties-section[hidden],
+  .aval-flakes-section[hidden],
   .rice-variety-card[hidden],
   .pantry-directory[hidden] {
     display: none;
@@ -1288,7 +1400,8 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
   }
 
   .pantry-grid-wrap.is-updating .pantry-directory,
-  .pantry-grid-wrap.is-updating .rice-varieties-section {
+  .pantry-grid-wrap.is-updating .rice-varieties-section,
+  .pantry-grid-wrap.is-updating .aval-flakes-section {
     opacity: .45;
     transition: opacity 160ms var(--ease-out);
   }

@@ -23,5 +23,21 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     envPrefix: ["PUBLIC_", "VITE_"],
+    resolve: {
+      dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
+    },
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "react-dom/client",
+        "firebase/app",
+        "firebase/auth",
+        "firebase/firestore",
+        "@vis.gl/react-google-maps",
+      ],
+    },
   },
 });

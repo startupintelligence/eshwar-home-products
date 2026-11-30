@@ -26,7 +26,9 @@ export const storeConfig = {
   hours: "Mon–Sat: 9:00 AM – 9:00 PM · Sunday: Closed",
   shortHours: "Mon–Sat: 9:00 AM – 9:00 PM · Sun: Closed",
   mapsUrl:
-    "https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118547,80.2468127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118495,80.2468127,17z/data=!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu",
+  reviewsUrl:
+    "https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118495,80.2468127,17z/data=!4m8!3m7!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!9m1!1b1!16s%2Fg%2F11v4j6lc03?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
   socials: {
     youtube: {
       label: "YouTube",

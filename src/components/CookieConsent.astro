@@ -16,15 +16,15 @@ const base = import.meta.env.BASE_URL;
 >
   <div class="cookie-banner-inner">
     <div class="cookie-banner-copy">
-      <strong>Privacy &amp; cookie preferences</strong>
+      <strong>Cookie preferences</strong>
       <p>
-        We use essential browser storage for site functions and your saved choices. Optional Google Analytics stays off unless you choose Accept All.
-        <a href={base + "privacy-policy/"}>Read our privacy policy</a>
+        Essential storage is active. Analytics stays off unless accepted.
+        <a href={base + "privacy-policy/"}>Privacy policy</a>
       </p>
     </div>
     <div class="cookie-banner-actions">
       <button type="button" class="cookie-btn cookie-btn--primary" id="ehp-cookie-accept">Accept All</button>
-      <button type="button" class="cookie-btn" id="ehp-cookie-reject">Reject Non-Essential</button>
+      <button type="button" class="cookie-btn" id="ehp-cookie-reject" aria-label="Reject non-essential cookies">Reject</button>
       <button type="button" class="cookie-btn" id="ehp-cookie-open-prefs" aria-haspopup="dialog" aria-controls="ehp-cookie-dialog">Preferences</button>
     </div>
   </div>
