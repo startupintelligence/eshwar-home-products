@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {after,before,test} from "node:test";
 import {assertFails,assertSucceeds,initializeTestEnvironment} from "@firebase/rules-unit-testing";
-import {collection,deleteDoc,doc,getDoc,getDocs,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from "firebase/firestore";
+import {collection,deleteDoc,doc,getDoc,getDocs,query,serverTimestamp,setDoc,Timestamp,updateDoc,where,writeBatch} from "firebase/firestore";
 const projectId="demo-eshwar-home-products";let testEnv;
 function productData(id,status="published"){return{id,name:"Published rice",categoryId:"grains",description:"Traditional rice for everyday cooking.",available:true,status,updatedAt:serverTimestamp()};}
 before(async()=>{const rulesPath=fileURLToPath(new URL("../firestore.rules",import.meta.url));testEnv=await initializeTestEnvironment({projectId,firestore:{rules:readFileSync(rulesPath,"utf8")}});await testEnv.withSecurityRulesDisabled(async context=>{const db=context.firestore();await setDoc(doc(db,"admin_users","editor-1"),{active:true,role:"products-contact"});await setDoc(doc(db,"admin_users","inactive-1"),{active:false,role:"products-contact"});await setDoc(doc(db,"products","published-1"),productData("published-1"));await setDoc(doc(db,"product_drafts","draft-1"),productData("draft-1","draft"));});});
@@ -65,4 +65,83 @@ test("signed-in users cannot read pending feedback or change customer-submitted 
  await assertSucceeds(first.commit());
  const ordinary=testEnv.authenticatedContext("ordinary-reader-1").firestore();await assertFails(getDoc(doc(ordinary,"customer_reviews","private-review")));
  const editor=testEnv.authenticatedContext("editor-1").firestore();await assertFails(updateDoc(doc(editor,"customer_reviews","private-review"),{customerName:"Changed Name",status:"approved",updatedAt:serverTimestamp()}));
+});
+
+
+test("a submission succeeds after the 60-second window has expired", async () => {
+  const uid = "rate-limit-expired-1";
+  const db = anonymousDb(uid);
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "public_submission_limits", uid), {
+      lastSubmittedAt: Timestamp.fromMillis(Date.now() - 120_000),
+      lastCollection: "customer_comments",
+      lastDocId: "previous-comment",
+    });
+  });
+  const batch = writeBatch(db);
+  batch.update(doc(db, "public_submission_limits", uid), {
+    lastSubmittedAt: serverTimestamp(),
+    lastCollection: "customer_comments",
+    lastDocId: "after-window-comment",
+  });
+  batch.set(doc(db, "customer_comments", "after-window-comment"), {
+    customerName: "Test Customer",
+    commentText: "A new comment after the waiting period.",
+    status: "pending",
+    createdAt: serverTimestamp(),
+  });
+  await assertSucceeds(batch.commit());
+});
+
+test("only an active products-contact editor can reject and delete feedback", async () => {
+  const uid = "moderation-boundary-1";
+  const guest = anonymousDb(uid);
+  const submission = writeBatch(guest);
+  submission.set(doc(guest, "public_submission_limits", uid), {
+    lastSubmittedAt: serverTimestamp(),
+    lastCollection: "customer_comments",
+    lastDocId: "moderation-comment",
+  });
+  submission.set(doc(guest, "customer_comments", "moderation-comment"), {
+    customerName: "Test Customer",
+    commentText: "Please add another traditional variety.",
+    status: "pending",
+    createdAt: serverTimestamp(),
+  });
+  await assertSucceeds(submission.commit());
+
+  const inactive = testEnv.authenticatedContext("inactive-1").firestore();
+  await assertFails(updateDoc(doc(inactive, "customer_comments", "moderation-comment"), {
+    status: "rejected", updatedAt: serverTimestamp(),
+  }));
+  await assertFails(deleteDoc(doc(inactive, "customer_comments", "moderation-comment")));
+
+  const editor = testEnv.authenticatedContext("editor-1").firestore();
+  await assertSucceeds(updateDoc(doc(editor, "customer_comments", "moderation-comment"), {
+    status: "rejected", updatedAt: serverTimestamp(),
+  }));
+  await assertSucceeds(deleteDoc(doc(editor, "customer_comments", "moderation-comment")));
+});
+
+test("rejected feedback remains private to the public", async () => {
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "customer_reviews", "rejected-private"), {
+      customerName: "Test Customer", rating: 2,
+      reviewText: "A review that was rejected by the store.",
+      status: "rejected", createdAt: Timestamp.fromMillis(Date.now() - 10_000),
+    });
+  });
+  const publicDb = testEnv.unauthenticatedContext().firestore();
+  const signedInDb = testEnv.authenticatedContext("ordinary-rejected-reader").firestore();
+  await assertFails(getDoc(doc(publicDb, "customer_reviews", "rejected-private")));
+  await assertFails(getDoc(doc(signedInDb, "customer_reviews", "rejected-private")));
+  const editor = testEnv.authenticatedContext("editor-1").firestore();
+  await assertSucceeds(getDoc(doc(editor, "customer_reviews", "rejected-private")));
+});
+
+test("the feedback service never signs out an existing user", async () => {
+  const source = readFileSync(fileURLToPath(new URL("../src/services/firebase/profile-feedback.ts", import.meta.url)), "utf8");
+  if (/\bsignOut\s*\(/.test(source)) {
+    throw new Error("The feedback submission service must never sign out an existing user.");
+  }
 });
