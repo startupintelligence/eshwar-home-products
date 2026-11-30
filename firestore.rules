@@ -8,19 +8,29 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.active == true
         && get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.role == 'products-contact';
     }
-    function isAnonymousSubmitter() {
-      return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    function isValidId(id) {
+      return id is string && id.matches('^[A-Za-z0-9_-]{1,128}$');
     }
-    function submissionLimitAfter() {
+    function submissionLimitAfter(expectedCollection, expectedDocId) {
       let limitPath = /databases/$(database)/documents/public_submission_limits/$(request.auth.uid);
+      let feedbackPath = /databases/$(database)/documents/$(expectedCollection)/$(expectedDocId);
       return existsAfter(limitPath)
-        && getAfter(limitPath).data.keys().hasOnly(['lastSubmittedAt'])
-        && getAfter(limitPath).data.lastSubmittedAt == request.time;
+        && getAfter(limitPath).data.keys().hasOnly(['lastSubmittedAt', 'lastCollection', 'lastDocId'])
+        && getAfter(limitPath).data.keys().hasAll(['lastSubmittedAt', 'lastCollection', 'lastDocId'])
+        && getAfter(limitPath).data.lastSubmittedAt == request.time
+        && getAfter(limitPath).data.lastCollection == expectedCollection
+        && getAfter(limitPath).data.lastDocId == expectedDocId
+        && existsAfter(feedbackPath);
     }
     function validPublicSubmissionLimit() {
-      return request.resource.data.keys().hasOnly(['lastSubmittedAt'])
-        && request.resource.data.keys().hasAll(['lastSubmittedAt'])
-        && request.resource.data.lastSubmittedAt == request.time;
+      let data = request.resource.data;
+      let feedbackPath = /databases/$(database)/documents/$(data.lastCollection)/$(data.lastDocId);
+      return data.keys().hasOnly(['lastSubmittedAt', 'lastCollection', 'lastDocId'])
+        && data.keys().hasAll(['lastSubmittedAt', 'lastCollection', 'lastDocId'])
+        && data.lastSubmittedAt == request.time
+        && data.lastCollection in ['customer_reviews', 'customer_comments']
+        && isValidId(data.lastDocId)
+        && existsAfter(feedbackPath);
     }
     function validCustomerName() {
       return request.resource.data.customerName is string
@@ -95,8 +105,8 @@ service cloud.firestore {
     match /change_history/{changeId} { allow read: if isClientEditor(); allow create: if isClientEditor() && validChangeHistoryEntry(); allow update, delete: if false; }
     match /public_submission_limits/{userId} {
       allow read: if false;
-      allow create: if isAnonymousSubmitter() && request.auth.uid == userId && validPublicSubmissionLimit();
-      allow update: if isAnonymousSubmitter() && request.auth.uid == userId
+      allow create: if signedIn() && request.auth.uid == userId && validPublicSubmissionLimit();
+      allow update: if signedIn() && request.auth.uid == userId
         && resource.data.lastSubmittedAt is timestamp
         && resource.data.lastSubmittedAt + duration.value(60, 's') <= request.time
         && validPublicSubmissionLimit();
@@ -104,13 +114,13 @@ service cloud.firestore {
     }
     match /customer_reviews/{reviewId} {
       allow read: if resource.data.status == 'approved' || isClientEditor();
-      allow create: if isAnonymousSubmitter() && submissionLimitAfter() && validReview();
+      allow create: if signedIn() && isValidId(reviewId) && submissionLimitAfter('customer_reviews', reviewId) && validReview();
       allow update: if validModerationUpdate();
       allow delete: if isClientEditor();
     }
     match /customer_comments/{commentId} {
       allow read: if resource.data.status == 'approved' || isClientEditor();
-      allow create: if isAnonymousSubmitter() && submissionLimitAfter() && validComment();
+      allow create: if signedIn() && isValidId(commentId) && submissionLimitAfter('customer_comments', commentId) && validComment();
       allow update: if validModerationUpdate();
       allow delete: if isClientEditor();
     }
