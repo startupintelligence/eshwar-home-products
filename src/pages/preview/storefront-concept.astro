@@ -1,0 +1,150 @@
+---
+import { Image } from "astro:assets";
+import rice from "../../assets/images/pantry_traditional_rice_1795627178963.jpg";
+import millets from "../../assets/images/pantry_whole_millets_1795627178343.jpg";
+import oils from "../../assets/images/pantry_cold_pressed_oils_1795627178653.jpg";
+import gheeHoney from "../../assets/images/pantry_ghee_honey_1795627179772.jpg";
+import ragiPack from "../../assets/images/ESH_Ragi_Pack.jpeg";
+import { storeConfig, buildWhatsAppUrl } from "../../data/store";
+
+const directions = storeConfig.mapsUrl;
+const categories = [
+  { name: "Traditional Rice", note: "Poongar · Black Kavuni · Seeraga Samba", image: rice, href: "/products/#rice-varieties" },
+  { name: "Millets & Siruthaniyam", note: "Whole millets and flours", image: millets, href: "/products/#millets" },
+  { name: "Wood-Pressed Oils", note: "Gingelly · Groundnut · Coconut", image: oils, href: "/products/#oils" },
+  { name: "Cow Ghee & Honey", note: "Pantry essentials", image: gheeHoney, href: "/products/" },
+  { name: "Ragi & Millet Foods", note: "Flours, flakes and snacks", image: ragiPack, href: "/products/#millet-products" },
+];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#321707" />
+    <title>Storefront Concept Preview | Eshwar Home Products</title>
+    <meta name="description" content="A visual concept preview for Eshwar Home Products, Perambur, Chennai." />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+      :root{color-scheme:light;--espresso:#321707;--brown:#4b2815;--brown-2:#6b3b20;--cream:#fbf2e3;--cream-2:#f4e5ce;--gold:#e7a92e;--gold-light:#ffc95a;--ink:#2c1a10;--muted:#765b47;--line:#e7d4b8;--white:#fffaf2}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+      a{color:inherit}
+      .site-shell{max-width:1440px;margin:0 auto;background:var(--cream);box-shadow:0 20px 80px #3b210f18}
+      .topbar{height:82px;background:var(--espresso);color:#fff6e8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,72px);gap:24px}
+      .brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-width:220px}
+      .brand img{width:52px;height:52px;object-fit:contain}
+      .brand-name{font-family:"Playfair Display",Georgia,serif;font-size:25px;line-height:1.02;font-weight:700;letter-spacing:-.5px}
+      .brand-name small{display:block;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:500;letter-spacing:.3px;margin-top:4px}
+      .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);font-size:14px}
+      .nav a{text-decoration:none;color:#f7ead7}
+      .nav a:hover{color:var(--gold-light)}
+      .nav-cta{background:var(--gold);color:#241307!important;padding:13px 20px;border-radius:999px;font-weight:700}
+      .hero{position:relative;min-height:440px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;overflow:hidden;background:linear-gradient(90deg,#211007 0%,#321707 46%,#4c2b16 100%);color:#fff7e9}
+      .hero-copy{position:relative;z-index:2;padding:58px 0 58px clamp(28px,5vw,76px);max-width:650px}
+      .eyebrow{margin:0 0 18px;color:var(--gold-light);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+      h1,h2,h3,p{margin-top:0}
+      h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,5.3vw,72px);line-height:1.02;letter-spacing:-1.8px;margin-bottom:18px;font-weight:600}
+      h1 em{color:var(--gold-light);font-style:normal}
+      .hero-lede{max-width:470px;color:#f3e4cf;font-size:17px;line-height:1.65;margin-bottom:28px}
+      .actions{display:flex;flex-wrap:wrap;gap:12px}
+      .button{min-height:48px;padding:0 23px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:14px;font-weight:700;border:1px solid transparent}
+      .button-gold{background:var(--gold-light);color:#2a1609}
+      .button-outline{border-color:#f2d9b5;color:#fff7e9}
+      .hero-visual{height:100%;min-height:440px;position:relative}
+      .hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#321707 0%,transparent 34%),linear-gradient(0deg,#21100755,transparent 40%);z-index:1;pointer-events:none}
+      .hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+      .hero-caption{position:absolute;z-index:2;right:24px;bottom:20px;background:#271408d9;color:#fff4df;padding:10px 15px;border:1px solid #fff4df44;border-radius:3px;font-size:12px}
+      .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream-2);padding:19px clamp(20px,5vw,70px);border-bottom:1px solid var(--line)}
+      .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 14px;color:var(--brown);font-size:14px;font-weight:600}
+      .trust-item+.trust-item{border-left:1px solid #d9c19e}
+      .trust-icon{font-size:25px;color:var(--brown-2)}
+      .section{padding:48px clamp(20px,4vw,58px) 54px}
+      .section-heading{text-align:center;margin-bottom:28px}
+      .section-heading .eyebrow{color:#936026;margin-bottom:9px}
+      h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(27px,3vw,38px);font-weight:600;letter-spacing:-.7px;margin-bottom:8px;color:var(--brown)}
+      .section-subtitle{color:var(--muted);font-size:14px;margin:0}
+      .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+      .category-card{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 5px 16px #48260f0c;transition:transform .18s ease,box-shadow .18s ease}
+      .category-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #48260f18}
+      .category-card img{display:block;width:100%;height:172px;object-fit:cover;background:#ead8bd}
+      .category-copy{padding:15px 15px 17px}
+      .category-copy h3{font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.2;margin-bottom:7px;color:var(--brown)}
+      .category-copy p{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+      .story-band{background:linear-gradient(100deg,#321707,#5a2d14);color:#fff4e2;padding:45px clamp(24px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+      .story-band h2{color:#fff4e2;font-size:clamp(28px,3.3vw,42px);margin-bottom:8px}
+      .story-band p{color:#ead5b8;margin:0}
+      .story-band a{color:var(--gold-light);border:1px solid var(--gold);padding:13px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;font-weight:700;font-size:14px}
+      .footer{padding:25px clamp(20px,5vw,72px);background:#241107;color:#d9c5aa;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}
+      .mobile-bottom{display:none}
+      .preview-note{position:fixed;z-index:10;right:16px;bottom:16px;background:#fff8e9;color:#573419;border:1px solid #d7bd94;padding:8px 12px;border-radius:5px;font-size:11px;box-shadow:0 5px 18px #24110720}
+      @media(max-width:900px){.topbar{height:72px}.nav{gap:15px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;min-height:unset}.hero-copy{padding:44px 30px 26px;max-width:680px}.hero-visual{min-height:270px;height:34vw;max-height:390px}.hero-visual:before{background:linear-gradient(0deg,#21100755,transparent 50%)}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-card img{height:155px}}
+      @media(max-width:600px){.topbar{height:68px;padding:0 17px}.brand{min-width:0;gap:9px}.brand img{width:43px;height:43px}.brand-name{font-size:20px}.brand-name small{font-size:10px}.nav-cta{font-size:11px;padding:10px 13px}.hero-copy{padding:35px 21px 22px}.eyebrow{font-size:10px;margin-bottom:13px}h1{font-size:clamp(39px,11vw,53px);letter-spacing:-1.2px;margin-bottom:13px}.hero-lede{font-size:14px;line-height:1.55;margin-bottom:19px}.actions{display:grid;grid-template-columns:1fr;gap:9px}.button{width:100%;min-height:46px}.hero-visual{height:235px;min-height:235px}.hero-caption{right:12px;bottom:12px;font-size:10px}.trust-strip{grid-template-columns:repeat(2,1fr);padding:10px 12px}.trust-item{justify-content:flex-start;padding:10px 9px;font-size:12px}.trust-item:nth-child(3){border-left:0}.trust-item:nth-child(n+3){border-top:1px solid #d9c19e}.trust-icon{font-size:20px}.section{padding:34px 16px 38px}.section-heading{margin-bottom:20px}.section-subtitle{font-size:12px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.category-card{border-radius:9px}.category-card img{height:130px}.category-copy{padding:11px 10px 13px}.category-copy h3{font-size:15px}.category-copy p{font-size:11px}.story-band{padding:30px 20px 78px;display:block}.story-band h2{font-size:28px}.story-band p{font-size:13px;line-height:1.5;margin-bottom:18px}.story-band a{display:inline-flex}.footer{padding:20px 18px 82px;display:block;line-height:1.8}.mobile-bottom{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;background:#2c1509;color:#fff1dc;padding:10px 13px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -5px 20px #1d0d0750}.mobile-bottom a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none;border-radius:999px;font-size:12px;font-weight:700}.mobile-bottom .enquiry{background:var(--gold-light);color:#2b1609}.mobile-bottom .call{border:1px solid #c69b68;color:#fff1dc}.preview-note{display:none}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.category-card{transition:none}}
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Eshwar Home Products home">
+          <img src="/images/brand/eshwar-home-products-logo-400.webp" alt="" width="52" height="52" />
+          <span class="brand-name">Eshwar<small>Home Products</small></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#top">Home</a><a href="#story">Our Story</a><a href="#categories">Categories</a><a href="/products/">Catalogue</a><a href="/contact/">Contact</a>
+          <a class="nav-cta" href={storeConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Perambur · Chennai · Traditional Pantry</p>
+            <h1 id="hero-title">Pure &amp; Natural <em>Goodness</em></h1>
+            <p class="hero-lede">Traditional rice, Siruthaniyam millets, wood-pressed oils and everyday pantry essentials for your home.</p>
+            <div class="actions">
+              <a class="button button-gold" href="/products/">Explore Products <span aria-hidden="true">→</span></a>
+              <a class="button button-outline" href={directions} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> Get Directions</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <Image src={rice} alt="Traditional rice grains in a wooden bowl" width={1200} height={800} loading="eager" />
+            <span class="hero-caption">Traditional pantry · Perambur, Chennai</span>
+          </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Store highlights">
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">❧</span><span>Traditional foods</span></div>
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><span>Carefully selected</span></div>
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌂</span><span>Local Perambur store</span></div>
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span><span>Everyday pantry</span></div>
+        </section>
+
+        <section class="section" id="categories" aria-labelledby="categories-title">
+          <div class="section-heading">
+            <p class="eyebrow">Discover the Pantry</p>
+            <h2 id="categories-title">Shop by Category</h2>
+            <p class="section-subtitle">Explore the range. Contact the store to confirm current availability and pack sizes.</p>
+          </div>
+          <div class="category-grid">
+            {categories.map((category) => (
+              <a class="category-card" href={category.href}>
+                <Image src={category.image} alt={category.name} width={640} height={440} loading="lazy" />
+                <div class="category-copy"><h3>{category.name}</h3><p>{category.note}</p></div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="story-band" id="story">
+          <div><p class="eyebrow">Eshwar Home Products · Perambur</p><h2>Our Tradition. Your Everyday.</h2><p>Bringing familiar pantry staples closer to homes in Chennai.</p></div>
+          <a href="/about/">Discover Our Story <span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+      <footer class="footer"><span>© {new Date().getFullYear()} Eshwar Home Products</span><span>{storeConfig.shortAddress}</span><span>{storeConfig.hours}</span></footer>
+    </div>
+    <div class="mobile-bottom" aria-label="Quick contact"><a class="enquiry" href={storeConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp the Store</a><a class="call" href={storeConfig.phoneHref}>Call Store</a></div>
+    <div class="preview-note">Design preview · Not the live homepage</div>
+  </body>
+</html>
