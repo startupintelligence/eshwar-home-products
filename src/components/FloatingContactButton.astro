@@ -5,80 +5,84 @@ const whatsappHref = buildWhatsAppUrl(
   "Hello Eshwar Home Products, I would like to enquire about products.",
 );
 ---
-<nav class="ehp-contact-bar" aria-label="Contact Eshwar Home Products">
-  <a class="ehp-contact-bar__action ehp-contact-bar__whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+<nav class="contact-fab-pair" aria-label="Quick contact">
+  <a
+    class="contact-call-fab"
+    href={storeConfig.phoneHref}
+    aria-label={`Call Eshwar Home Products at ${storeConfig.phoneDisplay}`}
+    title={`Call ${storeConfig.phoneDisplay}`}
+  >
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99Z" />
+    </svg>
+  </a>
+  <a
+    class="contact-whatsapp-fab"
+    href={whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Eshwar Home Products"
+    title="WhatsApp the Store"
+  >
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.73-.64-3.05-1.32-5.04-4.38-5.19-4.58-.15-.2-1.24-1.65-1.24-3.15s.78-2.24 1.06-2.55c.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.16.13.35.03.55-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.99.12.13.2.23.16.36Z" />
     </svg>
-    <span>WhatsApp the Store</span>
-  </a>
-  <a class="ehp-contact-bar__action ehp-contact-bar__call" href={storeConfig.phoneHref}>
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
-    </svg>
-    <span>Call Store</span>
   </a>
 </nav>
 
 <style is:global>
-  .ehp-contact-bar {
+  .contact-fab-pair {
     position: fixed;
-    z-index: 70;
-    left: 50%;
-    bottom: max(12px, env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    width: min(560px, calc(100% - 24px));
-    padding: 8px;
-    border: 1px solid rgba(213, 177, 105, .48);
-    border-radius: 14px;
-    background: #2B1A11;
-    box-shadow: 0 8px 28px rgba(27, 17, 11, .24);
+    z-index: 45;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
   }
-  .ehp-contact-bar__action {
+  .contact-call-fab,
+  .contact-whatsapp-fab {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-width: 0;
-    min-height: 48px;
-    padding: 8px 12px;
-    border: 1px solid rgba(213, 177, 105, .42);
-    border-radius: 8px;
-    color: #FFF8EA;
-    font-family: var(--sans, sans-serif);
-    font-size: .875rem;
-    font-weight: 650;
-    line-height: 1.2;
-    text-align: center;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .94);
+    border-radius: 50%;
+    background: #168243;
+    color: #FFFFFF;
     text-decoration: none;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    box-shadow: 0 8px 22px rgba(22, 90, 48, .28);
+    pointer-events: auto;
+    transition: transform 160ms ease, background-color 160ms ease;
   }
-  .ehp-contact-bar__action:hover,
-  .ehp-contact-bar__action:focus-visible {
-    background: #49301F;
-    border-color: #D5B169;
+  .contact-call-fab:hover,
+  .contact-whatsapp-fab:hover {
+    background: #126B37;
+    color: #FFFFFF;
+    transform: translateY(-2px);
   }
-  .ehp-contact-bar__action:focus-visible {
-    outline: 2px solid #E7C77F;
+  .contact-call-fab:focus-visible,
+  .contact-whatsapp-fab:focus-visible {
+    outline: 3px solid #D5B169;
     outline-offset: 3px;
   }
-  .ehp-contact-bar__whatsapp svg { color: #D5B169; flex: 0 0 auto; }
-  .ehp-contact-bar__call svg { color: #D5B169; flex: 0 0 auto; }
-  #ehp-cookie-banner {
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  }
   .site-footer {
-    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
   @media (max-width: 360px) {
-    .ehp-contact-bar { gap: 6px; padding: 7px; }
-    .ehp-contact-bar__action { gap: 6px; padding: 8px 6px; font-size: .78rem; }
-    .ehp-contact-bar__action svg { width: 17px; height: 17px; }
+    .contact-call-fab,
+    .contact-whatsapp-fab {
+      width: 48px;
+      height: 48px;
+      flex-basis: 48px;
+    }
   }
   @media print {
-    .ehp-contact-bar { display: none !important; }
+    .contact-fab-pair { display: none !important; }
   }
 </style>
