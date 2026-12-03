@@ -5,6 +5,7 @@ import oils from "../../assets/images/pantry_cold_pressed_oils_1795627178653.jpg
 import gheeHoney from "../../assets/images/pantry_ghee_honey_1795627179772.jpg";
 import ragiPack from "../../assets/images/ESH_Ragi_Pack.jpeg";
 import { storeConfig } from "../../data/store";
+import FloatingContactButton from "../../components/FloatingContactButton.astro";
 
 const directions = storeConfig.mapsUrl;
 const storefront = "/images/business/EHP_Shop_Front_View-768.webp";
@@ -144,7 +145,7 @@ const categories = [
       </main>
       <footer class="footer"><span>© {new Date().getFullYear()} Eshwar Home Products</span><span>{storeConfig.shortAddress}</span><span>{storeConfig.hours}</span></footer>
     </div>
-    <div class="mobile-bottom" aria-label="Quick contact"><a class="enquiry" href={storeConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp the Store</a><a class="call" href={storeConfig.phoneHref}>Call Store</a></div>
+    <FloatingContactButton />
     <div class="preview-note">Design preview · Not the live homepage</div>
     <script>
       const menuButton = document.querySelector('.menu-toggle');
