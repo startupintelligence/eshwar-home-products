@@ -5,7 +5,7 @@ import catalogue from "../data/catalogue.json";
 import PublishedCatalogue from "../components/PublishedCatalogue";
 import { buildWhatsAppUrl, storeConfig } from "../data/store";
 import { traditionalRiceVarieties, avalFlakesVarieties } from "../data/riceVarieties";
-import oilsImg from "../assets/images/pantry_cold_pressed_oils_1795627178653.jpg";
+import oilsImg from "../assets/images/chekku_oil_bottles_1796133377845.jpg";
 import ragiImg from "../assets/images/ESH_Ragi_Pack.jpeg";
 import badamImg from "../assets/images/ESH_Badam_Pack.jpeg";
 
@@ -47,8 +47,8 @@ const shelfImages: Record<string, { src: string; srcset: string; alt: string; ca
   },
   oils: {
     ...oilsVisual,
-    alt: "Representative illustration of cold-pressed gingelly and groundnut oils",
-    caption: "Representative visual · Ask on WhatsApp for today's bottled Chekku oils",
+    alt: "Glass bottles of golden gingelly sesame oil and groundnut Chekku oil beside sesame seeds and peanuts on dark wood",
+    caption: "Wood-pressed Chekku oils · Ask on WhatsApp for today's bottled stock",
   },
   pantry: {
     ...pantryVisual,
@@ -273,8 +273,14 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                     >
                       View shelf details →
                     </button>
-                    <a class="shelf-whatsapp-link" href={buildWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer">
-                      Check Today's Stock on WhatsApp ↗
+                    <a
+                      class="shelf-whatsapp-link"
+                      href={buildWhatsAppUrl(message)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Check ${categoryName} stock on WhatsApp`}
+                    >
+                      Check Today's Stock on WhatsApp <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                   {group.id === "grains" && (
@@ -402,14 +408,32 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                 data-search-text={flakeSearchText}
               >
                 <div class="rice-variety-media">
-                  <img
-                    src={encodeURI(`${import.meta.env.BASE_URL}${flake.jpeg}`)}
-                    alt={flake.alt}
-                    width={flake.width}
-                    height={flake.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {flake.webpSmall && flake.webpLarge ? (
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset={encodeURI(`${import.meta.env.BASE_URL}${flake.webpSmall}`) + ` ${flake.webpSmallWidth}w, ` + encodeURI(`${import.meta.env.BASE_URL}${flake.webpLarge}`) + ` ${flake.webpLargeWidth}w`}
+                        sizes="(max-width: 560px) 100vw, (max-width: 960px) 46vw, 360px"
+                      />
+                      <img
+                        src={encodeURI(`${import.meta.env.BASE_URL}${flake.jpeg}`)}
+                        alt={flake.alt}
+                        width={flake.width}
+                        height={flake.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  ) : (
+                    <img
+                      src={encodeURI(`${import.meta.env.BASE_URL}${flake.jpeg}`)}
+                      alt={flake.alt}
+                      width={flake.width}
+                      height={flake.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
                 <div class="rice-variety-body">
                   <p class="rice-variety-kicker">{flake.tamilName}</p>

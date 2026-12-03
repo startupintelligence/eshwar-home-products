@@ -1,6 +1,6 @@
 /* Unified Design System — Eshwar Home Products
-   Palette: Warm Cream (#FBF8F3), Parchment Linen (#F2EBE0), Espresso Brown (#422719 / #2B1A11),
-            Roasted Amber (#7F4E1B on light surfaces >= 5.5:1, #E4B76A on Espresso Brown)
+   Approved Theme: Warm Ivory Cream (#FBF2E3), Soft Cream (#F4E5CE), Roasted Espresso (#321707 / #241107),
+                   Caramelized Brass (#7F4E1B on light surfaces >= 5.5:1), Honey Gold (#FFC95A on Espresso)
    Typography: Fraunces (Display Serif) + Plus Jakarta Sans (Body Sans) + Noto Sans Tamil (All self-hosted)
 */
 
@@ -69,24 +69,25 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #FBF8F3;
-  --bg-subtle: #F2EBE0;
-  --bg-card: #FFFFFF;
-  --earth-dark: #2B1A11;
-  --brand-red: #422719;
-  --brand-red-dark: #2A170E;
-  --brand-green: #422719;
-  --brand-gold: #E4B76A;
-  --brand-cream: #F2EBE0;
-  --brand-paper: #FBF8F3;
-  --brand-ink: #22150D;
-  --accent-gold: #E4B76A;
+  --bg-page: #FBF2E3;
+  --bg-subtle: #F4E5CE;
+  --bg-card: #FFFAF2;
+  --earth-dark: #321707;
+  --earth-darker: #241107;
+  --brand-red: #4B2815;
+  --brand-red-dark: #321707;
+  --brand-green: #4B2815;
+  --brand-gold: #FFC95A;
+  --brand-cream: #F4E5CE;
+  --brand-paper: #FBF2E3;
+  --brand-ink: #2C1A10;
+  --accent-gold: #FFC95A;
   --accent-brass: #7F4E1B;
-  --accent-green: #422719;
-  --accent-green-hover: #2A170E;
-  --text-main: #22150D;
-  --text-muted: #5A4A3F;
-  --border-light: #DFD5C7;
+  --accent-green: #4B2815;
+  --accent-green-hover: #321707;
+  --text-main: #2C1A10;
+  --text-muted: #5C4332;
+  --border-light: #E7D4B8;
   --paper: var(--bg-page);
   --surface: var(--bg-card);
   --ink: var(--text-main);
@@ -228,20 +229,20 @@ summary:focus-visible,
 }
 
 /* ==========================================================================
-   Top Bar: 1-row, 3-zone header
+   Top Bar: 1-row, 3-zone Roasted Espresso Header
    ========================================================================== */
 .site-header.ehp-site-header {
   position: sticky;
   top: 0;
   z-index: 65;
-  background: rgba(251, 248, 243, 0.97);
+  background: rgba(50, 23, 7, 0.97);
   backdrop-filter: blur(8px);
-  color: var(--text-main);
-  border-bottom: 1px solid var(--border-light);
+  color: #FFF6E8;
+  border-bottom: 1px solid rgba(255, 201, 90, 0.22);
 }
 
 .site-header.ehp-site-header .header-inner {
-  min-height: 70px;
+  min-height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -251,25 +252,43 @@ summary:focus-visible,
 .site-header.ehp-site-header .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
   flex-shrink: 0;
   text-decoration: none;
 }
 
+.site-header.ehp-site-header .wordmark:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.site-header.ehp-site-header .wordmark-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #8D5A1E, #D9A64B);
+  border: 1px solid #F0CA7B;
+  box-shadow: inset 0 0 0 2.5px #321707;
+}
+
 .site-header.ehp-site-header .wordmark-logo {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 50%;
 }
 
 .site-header.ehp-site-header .wordmark-name {
-  color: var(--text-main);
+  color: #FFF6E8;
   font-family: var(--serif);
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -279,7 +298,7 @@ summary:focus-visible,
 .site-header.ehp-site-header .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.8vw, 22px);
+  gap: clamp(14px, 1.8vw, 24px);
   background: transparent;
 }
 
@@ -290,7 +309,7 @@ summary:focus-visible,
   padding: 0;
   border: 0;
   border-bottom: 1.5px solid transparent;
-  color: var(--text-muted);
+  color: #F7EAD7;
   font-family: var(--sans);
   font-size: 0.875rem;
   font-weight: 500;
@@ -303,9 +322,15 @@ summary:focus-visible,
 
 .site-header.ehp-site-header .main-nav a:hover,
 .site-header.ehp-site-header .main-nav a[aria-current="page"] {
-  color: var(--text-main);
-  border-bottom-color: var(--accent-green);
+  color: var(--accent-gold);
+  border-bottom-color: var(--accent-gold);
   text-decoration: none;
+}
+
+.site-header.ehp-site-header .main-nav a:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .site-header.ehp-site-header .header-search {
@@ -313,16 +338,17 @@ summary:focus-visible,
   align-items: center;
   width: clamp(150px, 16vw, 200px);
   min-height: 40px;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(242, 217, 181, 0.34);
   border-radius: 8px;
-  background: var(--bg-card);
+  background: rgba(255, 250, 242, 0.1);
   overflow: hidden;
   flex-shrink: 0;
-  transition: border-color 160ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 .site-header.ehp-site-header .header-search:focus-within {
-  border-color: var(--accent-green);
+  border-color: var(--accent-gold);
+  background: rgba(255, 250, 242, 0.16);
 }
 
 .site-header.ehp-site-header .header-search-input {
@@ -332,13 +358,13 @@ summary:focus-visible,
   padding: 0 6px 0 11px;
   border: 0;
   background: transparent;
-  color: var(--text-main);
+  color: #FFF7E9;
   font-family: var(--sans);
   font-size: 0.875rem;
 }
 
 .site-header.ehp-site-header .header-search-input::placeholder {
-  color: var(--text-muted);
+  color: #E7D2B3;
 }
 
 .site-header.ehp-site-header .header-search-input:focus-visible {
@@ -354,14 +380,20 @@ summary:focus-visible,
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--text-muted);
+  color: #F2D9B5;
   cursor: pointer;
   flex-shrink: 0;
   transition: color 160ms var(--ease-out);
 }
 
-.site-header.ehp-site-header .header-search-btn:hover {
-  color: var(--accent-green);
+.site-header.ehp-site-header .header-search-btn:hover,
+.site-header.ehp-site-header .header-search-btn:focus-visible {
+  color: var(--accent-gold);
+}
+
+.site-header.ehp-site-header .header-search-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: -3px;
 }
 
 .site-header.ehp-site-header .header-actions {
@@ -378,25 +410,30 @@ summary:focus-visible,
   justify-content: center;
   min-height: 42px;
   padding: 0 16px;
-  border: 1px solid var(--accent-green);
-  border-radius: 8px;
-  background: var(--accent-green);
-  color: #FFFFFF;
+  border: 1px solid var(--accent-gold);
+  border-radius: 999px;
+  background: var(--accent-gold);
+  color: #2A1609;
   font-family: var(--sans);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .site-header.ehp-site-header .header-contact:hover,
 .site-header.ehp-site-header.is-contact-page .header-contact:hover {
-  background: var(--accent-green-hover);
-  border-color: var(--accent-green-hover);
-  color: #FFFFFF;
+  background: #FFD87D;
+  border-color: #FFD87D;
+  color: #211007;
   transform: translateY(-1px);
+}
+
+.site-header.ehp-site-header .header-contact:focus-visible {
+  outline: 2px solid #FFF7E9;
+  outline-offset: 2px;
 }
 
 .site-header.ehp-site-header .mobile-search-toggle,
@@ -1123,9 +1160,9 @@ summary:focus-visible,
    Site Footer
    ========================================================================== */
 .site-footer {
-  background: var(--earth-dark);
-  color: #FAF9F6;
-  border-top: 1px solid rgba(226, 183, 91, 0.28);
+  background: var(--earth-darker);
+  color: #FBF2E3;
+  border-top: 1px solid rgba(255, 201, 90, 0.24);
   padding: 56px 0 calc(28px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1292,46 +1329,12 @@ summary:focus-visible,
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 8px 24px;
   margin-top: 0;
   padding-top: 20px;
   border-top: 1px solid rgba(251, 248, 243, 0.18);
   color: rgba(251, 248, 243, 0.85);
   font-size: 0.8125rem;
-}
-
-.site-footer .footer-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-
-.site-footer .footer-legal-link,
-.site-footer .footer-cookie-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: rgba(251, 248, 243, 0.92);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(228, 183, 106, 0.45);
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.site-footer .footer-legal-link:hover,
-.site-footer .footer-legal-link:focus-visible,
-.site-footer .footer-cookie-btn:hover,
-.site-footer .footer-cookie-btn:focus-visible {
-  color: var(--accent-gold);
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -1341,9 +1344,14 @@ summary:focus-visible,
   .site-header.ehp-site-header .header-inner {
     gap: 10px;
   }
+  .site-header.ehp-site-header .wordmark-mark {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
   .site-header.ehp-site-header .wordmark-logo {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
   .site-header.ehp-site-header .wordmark-name {
     font-size: 1rem;
@@ -1415,6 +1423,10 @@ summary:focus-visible,
 /* ==========================================================================
    Floating Call (Bottom-Left) & Contact/WhatsApp (Bottom-Right) Buttons
    ========================================================================== */
+.contact-fab-bar {
+  display: contents;
+}
+
 .contact-call-fab {
   position: fixed;
   left: max(20px, env(safe-area-inset-left, 0px));
@@ -1642,6 +1654,7 @@ summary:focus-visible,
 }
 
 @media print {
+  .contact-fab-bar,
   .contact-call-fab,
   .contact-fab-wrap {
     display: none !important;
@@ -1850,197 +1863,6 @@ summary:focus-visible,
   }
 }
 
-/* ==========================================================================
-   Cookie Consent Banner & Preferences Dialog
-   ========================================================================== */
-.cookie-banner {
-  position: fixed;
-  left: max(20px, env(safe-area-inset-left, 0px));
-  bottom: max(90px, calc(90px + env(safe-area-inset-bottom, 0px)));
-  z-index: 75;
-  width: min(560px, calc(100% - 40px));
-  padding: 12px 16px;
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  background: var(--bg-card);
-  color: var(--text-main);
-  box-shadow: 0 18px 44px rgba(34, 21, 13, 0.18);
-}
-
-.cookie-banner[hidden] {
-  display: none;
-}
-
-.cookie-banner-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-
-.cookie-banner-copy {
-  min-width: 0;
-}
-
-.cookie-banner-copy strong {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--text-main);
-  font-family: var(--serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.cookie-banner-copy p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
-.cookie-banner-copy a {
-  color: var(--accent-green);
-  font-weight: 600;
-  text-underline-offset: 3px;
-}
-
-.cookie-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.cookie-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--border-light);
-  border-radius: 8px;
-  background: var(--bg-page);
-  color: var(--text-main);
-  font-family: var(--sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.cookie-btn:hover {
-  border-color: var(--accent-green);
-  background: var(--bg-subtle);
-}
-
-.cookie-btn--primary {
-  border-color: var(--accent-green);
-  background: var(--accent-green);
-  color: #FFFFFF;
-}
-
-.cookie-btn--primary:hover {
-  border-color: var(--accent-green-hover);
-  background: var(--accent-green-hover);
-  color: #FFFFFF;
-}
-
-.cookie-pref-group {
-  display: grid;
-  gap: 10px;
-  margin: 16px 0;
-}
-
-.cookie-pref-item {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: var(--bg-page);
-}
-
-.cookie-pref-item strong {
-  display: block;
-  color: var(--text-main);
-  font-size: 0.9375rem;
-  margin-bottom: 2px;
-}
-
-.cookie-pref-item span {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.84rem;
-  line-height: 1.5;
-}
-
-.cookie-pref-status {
-  flex: 0 0 auto;
-  color: var(--accent-brass);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.cookie-pref-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cookie-pref-toggle input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent-green);
-}
-
-@media (max-width: 768px) {
-  .cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-    width: auto;
-    padding: 10px 12px;
-  }
-  .cookie-banner-inner {
-    gap: 8px;
-  }
-  .cookie-banner-copy strong {
-    font-size: 0.92rem;
-  }
-  .cookie-banner-copy p {
-    font-size: 0.78rem;
-    line-height: 1.4;
-  }
-  .cookie-banner-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
-  }
-  .cookie-btn {
-    min-height: 44px;
-    width: 100%;
-    padding: 6px 6px;
-    font-size: 0.78rem;
-    line-height: 1.2;
-    text-align: center;
-  }
-}
-
-@media (max-width: 360px) {
-  .cookie-btn {
-    padding: 6px 4px;
-    font-size: 0.75rem;
-  }
-}
-
 
 
 /* EHP low-motion storefront refinements */
@@ -2074,10 +1896,6 @@ summary:focus-visible,
 
 .contact-fab-trigger {
   box-shadow: 0 4px 12px rgba(34, 21, 13, 0.12);
-}
-
-.cookie-banner {
-  box-shadow: 0 6px 18px rgba(34, 21, 13, 0.12);
 }
 
 @media (hover: hover) {

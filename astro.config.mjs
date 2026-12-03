@@ -15,6 +15,9 @@ export default defineConfig({
   base,
   trailingSlash: "always",
   output: "static",
+  build: {
+    inlineStylesheets: "always",
+  },
   server: {
     host: "0.0.0.0",
     port: 3000,

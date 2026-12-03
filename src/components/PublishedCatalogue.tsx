@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { firebaseReady } from "../services/firebase/client";
-import { getPublishedProducts } from "../services/firebase/products";
+import { getPublicPublishedProducts, publicFirebaseReady } from "../services/firebase/public-catalogue";
 import catalogue from "../data/catalogue.json";
 import type { Product } from "../types/content";
 
@@ -27,12 +26,12 @@ function resolveProductImage(path: string) {
 
 export default function PublishedCatalogue() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(publicFirebaseReady);
   const [errorMessage, setErrorMessage] = useState("");
   const [attempt, setAttempt] = useState(0);
 
   const loadProducts = useCallback(() => {
-    if (!firebaseReady) {
+    if (!publicFirebaseReady) {
       setLoading(false);
       setErrorMessage("");
       return () => {};
@@ -42,7 +41,7 @@ export default function PublishedCatalogue() {
     setLoading(true);
     setErrorMessage("");
 
-    getPublishedProducts()
+    getPublicPublishedProducts()
       .then((items) => {
         if (!active) return;
         setProducts(items);

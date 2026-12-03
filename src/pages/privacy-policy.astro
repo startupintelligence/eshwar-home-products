@@ -37,17 +37,14 @@ const pageUrl = new URL(base + "privacy-policy/", siteOrigin).toString();
     </article>
 
     <article class="policy-card">
-      <p class="eyebrow">02 · Cookies &amp; consent choices</p>
-      <h2>Essential storage &amp; optional analytics</h2>
+      <p class="eyebrow">02 · Cookies &amp; browser storage</p>
+      <h2>Essential storage &amp; analytics</h2>
       <p>
-        Essential browser storage (<code>localStorage</code>) is used only to remember your cookie preference choice so the banner does not ask repeatedly.
+        This website runs without advertising cookies or Google Analytics tracking, so no cookie consent banner is required when browsing.
       </p>
       <p>
-        Optional Google Analytics, if configured, stays disabled by default and loads only if you choose <strong>Accept All</strong> in the consent banner or enable analytics under Cookie Preferences. You can turn it off at any time through Cookie Preferences; when disabled, future collection is blocked and accessible analytics cookies are cleared.
+        Only essential browser functionality is used during navigation, and any locally stored browsing state remains on your own device without sending tracking data back to the store.
       </p>
-      <div class="policy-actions">
-        <button type="button" class="button" data-ehp-cookie-prefs>Manage Cookie Preferences</button>
-      </div>
     </article>
 
     <article class="policy-card">
@@ -117,8 +114,5 @@ const pageUrl = new URL(base + "privacy-policy/", siteOrigin).toString();
     color: var(--accent-green);
     font-weight: 600;
     text-underline-offset: 3px;
-  }
-  .policy-actions {
-    margin-top: 16px;
   }
 </style>

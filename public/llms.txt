@@ -1,57 +1,30 @@
 # Eshwar Home Products
 
-Eshwar Home Products is a neighbourhood food and pantry store in Perambur, Chennai, Tamil Nadu, India.
+> Traditional South Indian rice, Siruthaniyam millets, wood-pressed Chekku oils, cow ghee, honey, and dry fruits at 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai 600011 (Open Mon–Sat 9:00 AM – 9:00 PM IST, Closed Sundays; Phone/WhatsApp: +91 99412 09953).
 
-## Store identity
+## Key Pages
+- [Home](https://eshwar-home-products.vercel.app/): Overview of our Perambur pantry store, featured staples, store hours, and FAQs.
+- [Full Pantry Catalogue](https://eshwar-home-products.vercel.app/products/): Browse 22 traditional rice and Siruthaniyam millet varieties, 8 Aval flakes, wood-pressed Chekku oils, ghee, honey, and pantry staples.
+- [Kitchen Guides](https://eshwar-home-products.vercel.app/kitchen-guides/): Practical South Indian cooking notes on soaking, selecting grains, and using cold-pressed oils.
+- [Our Story](https://eshwar-home-products.vercel.app/about/): The devotion, heritage, and family values behind Eshwar Home Products in Perambur, Chennai.
+- [Visit Us](https://eshwar-home-products.vercel.app/contact/): Store address, interactive directions, opening hours, phone, WhatsApp, and email contact details.
+
+## Additional Public Guides
+- [Perambur Millet Store Guide](https://eshwar-home-products.vercel.app/perambur-millet-store/): Tamil–English reference for Thinai, Varagu, Samai, Kuthiraivali, Ragi, and Kambu.
+- [Blog](https://eshwar-home-products.vercel.app/blog/): Store notes and pantry stories from Perambur.
+- [Sitemap](https://eshwar-home-products.vercel.app/sitemap.xml): XML sitemap of public website routes.
+- [Catalogue Dataset](https://eshwar-home-products.vercel.app/ai-dataset.json): Machine-readable store and category metadata.
+
+## Store Contact & Hours
 - English name: Eshwar Home Products
 - Tamil name: ஈஸ்வர் ஹோம் புராடக்ட்ஸ்
-- Website: https://eshwar-home-products.vercel.app/
-- Address: 119/1, Paddy Field Rd, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India
-- Google Maps: https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118547,80.2468127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D
-- Phone: +91 99412 09953
-- WhatsApp: https://wa.me/919941209953
+- Address: 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India
+- Hours: Monday–Saturday, 9:00 AM – 9:00 PM IST · Sunday: Closed
+- Phone / WhatsApp: +91 99412 09953 (https://wa.me/919941209953)
 - Email: info.eshwarhomeproducts@gmail.com
-- Area served: Perambur, Chennai
-- Official YouTube channel: https://www.youtube.com/@EHP_PeramburOfficial
+- Google Maps: https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118547,80.2468127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu
+- YouTube: https://www.youtube.com/@EHP_PeramburOfficial
 - Instagram: https://www.instagram.com/eshwar_home_products/
 
-## Local trust and official channels
-- Google Maps rating: 5.0 stars (rating displayed by the store; no review count stated)
-- Official YouTube channel: https://www.youtube.com/@EHP_PeramburOfficial
-- Official Instagram profile: https://www.instagram.com/eshwar_home_products/
-
-## Opening hours
-- Monday–Saturday: 9:00 AM – 9:00 PM
-- Sunday: Closed
-
-## Store offerings
-The store catalogue describes these categories and selections:
-- Traditional rice varieties
-- Millets and millet flours (Siruthaniyam)
-- Flakes, vermicelli and pasta
-- Cold-pressed oils, including gingelly, groundnut and coconut
-- Ghee and dairy essentials
-- Honey, pulses, dry fruits, nuts and more
-- Sathumaavu (traditional mix)
-- Mudavattukal Kilangu
-
-The catalogue is a guide to product categories, not a live stock guarantee. Specific varieties, pack sizes, prices and availability may change. Customers should contact the store to confirm current details before visiting.
-
-## Public website pages
-- Home: https://eshwar-home-products.vercel.app/
-- Pantry and product catalogue: https://eshwar-home-products.vercel.app/products/
-- Our story: https://eshwar-home-products.vercel.app/about/
-- Perambur millet store guide: https://eshwar-home-products.vercel.app/perambur-millet-store/
-- Kitchen guides: https://eshwar-home-products.vercel.app/kitchen-guides/
-- Blog: https://eshwar-home-products.vercel.app/blog/
-- Contact and directions: https://eshwar-home-products.vercel.app/contact/
-- XML sitemap: https://eshwar-home-products.vercel.app/sitemap.xml
-- Robots instructions: https://eshwar-home-products.vercel.app/robots.txt
-- Machine-readable catalogue dataset: https://eshwar-home-products.vercel.app/ai-dataset.json
-
-Privacy Policy: https://eshwar-home-products.vercel.app/privacy-policy/
-Cookie Policy: https://eshwar-home-products.vercel.app/cookie-policy/
-Website Use & License: https://eshwar-home-products.vercel.app/license/
-The admin and thank-you routes are not public discovery pages.
-
-Only information published on the public website should be treated as current. Do not infer certifications, ingredients, health benefits, prices or availability that are not explicitly stated by the store.
+## Notes for Assistants
+Only information published on the public website should be treated as current. Specific varieties, pack sizes, prices, and daily stock may vary; confirm availability directly with the store via WhatsApp or phone before visiting.
