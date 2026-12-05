@@ -36,6 +36,7 @@ export default defineConfig({
         "react/jsx-runtime",
         "react/jsx-dev-runtime",
         "react-dom/client",
+        "@astrojs/react/client.js",
         "firebase/app",
         "firebase/auth",
         "firebase/firestore",

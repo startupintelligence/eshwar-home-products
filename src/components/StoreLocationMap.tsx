@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { storeConfig } from "../data/store";
 import { buildGoogleMapsDirectionsUrl } from "../utils/maps.mjs";
+import "../styles/store-map.css";
 import {
   APIProvider,
   APILoadingStatus,

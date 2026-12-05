@@ -1,0 +1,199 @@
+/* Interactive Google Maps Container & Controls (@vis.gl/react-google-maps) */
+.ehp-gmap-shell {
+  width: 100%;
+  margin: 18px 0 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.ehp-gmap-shell--compact {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+}
+
+.ehp-gmap-quota-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 10px 14px;
+  border-bottom: 1px solid #FDE68A;
+  background: #FFFBEB;
+  color: #78350F;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(23, 29, 24, 0.06);
+}
+
+.ehp-gmap-quota-banner a {
+  color: #451A03;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ehp-gmap-quota-banner a:hover {
+  color: #92400E;
+}
+
+.ehp-gmap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.ehp-gmap-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ehp-gmap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.ehp-gmap-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.ehp-gmap-btn[aria-pressed="true"] {
+  border-color: var(--accent-green);
+  background: var(--accent-green);
+  color: #FFFFFF;
+}
+
+.ehp-gmap-hint {
+  color: var(--accent-brass);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ehp-gmap-frame {
+  width: 100%;
+  height: 320px;
+  background: var(--bg-subtle);
+}
+
+.ehp-gmap-frame--compact {
+  height: 250px;
+}
+
+.ehp-gmap-infowindow {
+  padding: 2px 4px;
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.ehp-gmap-infowindow strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-green);
+  font-family: var(--serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.ehp-gmap-infowindow p {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+}
+
+.ehp-gmap-infowindow .ehp-gmap-hours {
+  color: var(--accent-brass);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ehp-gmap-infowindow a {
+  color: var(--accent-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ehp-gmap-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 260px;
+  padding: 24px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  gap: 8px;
+}
+
+.ehp-gmap-fallback--compact {
+  min-height: 220px;
+  padding: 20px;
+}
+
+.ehp-gmap-fallback-kicker {
+  margin: 0;
+  color: var(--accent-brass);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ehp-gmap-fallback strong {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.ehp-gmap-fallback p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.ehp-gmap-ext-link {
+  align-self: flex-start;
+  margin-top: 6px;
+  color: var(--accent-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .ehp-gmap-btn,
+  .ehp-gmap-ext-link {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .ehp-gmap-frame {
+    height: 280px;
+  }
+  .ehp-gmap-frame--compact {
+    height: 225px;
+  }
+}

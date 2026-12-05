@@ -346,8 +346,11 @@ const discoverySchema = {
   .conversion-inner h2 { color: #FFFFFF; }
   .conversion-inner > div > p:last-child { color: rgba(250, 249, 246, 0.85); }
   .conversion-actions { margin-top: 0; }
+  .conversion-actions .action-primary { background: var(--accent-gold); border-color: var(--accent-gold); color: #171D18; }
+  .conversion-actions .action-primary:hover { background: #FFD87D; border-color: #FFD87D; color: #171D18; }
   .conversion-actions .action-secondary { border-color: rgba(255,255,255,.35); background: transparent; color: #FFFFFF; }
   .conversion-actions .action-secondary:hover { border-color: var(--accent-gold); background: rgba(255,255,255,0.08); }
+  .conversion-section a:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
   @media (max-width: 760px) {
     .hero-layout, .local-guide-grid, .faq-layout, .conversion-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .discovery-hero { padding: 28px 0 34px; }

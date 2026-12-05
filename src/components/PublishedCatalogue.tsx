@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getPublicPublishedProducts, publicFirebaseReady } from "../services/firebase/public-catalogue";
 import catalogue from "../data/catalogue.json";
 import type { Product } from "../types/content";
+import "../styles/published-catalogue.css";
 
 const categoryLabels: Record<string, string> = {
   grains: "Rice & millets",

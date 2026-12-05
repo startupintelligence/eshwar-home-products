@@ -2,6 +2,8 @@
 
 > Traditional South Indian rice, Siruthaniyam millets, wood-pressed Chekku oils, cow ghee, honey, and dry fruits at 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai 600011 (Open Mon–Sat 9:00 AM – 9:00 PM IST, Closed Sundays; Phone/WhatsApp: +91 99412 09953).
 
+Eshwar Home Products (ஈஸ்வர் ஹோம் புராடக்ட்ஸ்) is a neighbourhood traditional pantry store at 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India. Published store hours are Monday to Saturday, 9:00 AM to 9:00 PM IST, and Closed on Sundays. Only information published on the public website should be treated as current; varieties, pack sizes, prices, and daily stock may vary and should be confirmed directly with the store via WhatsApp (+91 99412 09953), phone, or email (info.eshwarhomeproducts@gmail.com) before visiting.
+
 ## Key Pages
 - [Home](https://eshwar-home-products.vercel.app/): Overview of our Perambur pantry store, featured staples, store hours, and FAQs.
 - [Full Pantry Catalogue](https://eshwar-home-products.vercel.app/products/): Browse 22 traditional rice and Siruthaniyam millet varieties, 8 Aval flakes, wood-pressed Chekku oils, ghee, honey, and pantry staples.
@@ -15,16 +17,8 @@
 - [Sitemap](https://eshwar-home-products.vercel.app/sitemap.xml): XML sitemap of public website routes.
 - [Catalogue Dataset](https://eshwar-home-products.vercel.app/ai-dataset.json): Machine-readable store and category metadata.
 
-## Store Contact & Hours
-- English name: Eshwar Home Products
-- Tamil name: ஈஸ்வர் ஹோம் புராடக்ட்ஸ்
-- Address: 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India
-- Hours: Monday–Saturday, 9:00 AM – 9:00 PM IST · Sunday: Closed
-- Phone / WhatsApp: +91 99412 09953 (https://wa.me/919941209953)
-- Email: info.eshwarhomeproducts@gmail.com
-- Google Maps: https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118547,80.2468127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu
-- YouTube: https://www.youtube.com/@EHP_PeramburOfficial
-- Instagram: https://www.instagram.com/eshwar_home_products/
-
-## Notes for Assistants
-Only information published on the public website should be treated as current. Specific varieties, pack sizes, prices, and daily stock may vary; confirm availability directly with the store via WhatsApp or phone before visiting.
+## Store Contact & Channels
+- [WhatsApp Enquiry (+91 99412 09953)](https://wa.me/919941209953): Message Eshwar Home Products on WhatsApp to confirm daily rice, millet, oil, and pack-size availability.
+- [Google Maps Directions](https://www.google.com/maps/place/Eshwar+Home+Products/@13.1118547,80.2468127,17z/data=!3m1!4b1!4m6!3m5!1s0x3a526569af8122ad:0xe485caf4b8adf074!8m2!3d13.1118495!4d80.2493876!16s%2Fg%2F11v4j6lc03?entry=ttu): Store location pin and directions to 119/1, Paddy Field Road, Chinnaiyan Colony, Perambur, Chennai 600011.
+- [Official YouTube Channel](https://www.youtube.com/@EHP_PeramburOfficial): Official @EHP_PeramburOfficial channel for Eshwar Home Products.
+- [Official Instagram Profile](https://www.instagram.com/eshwar_home_products/): Official @eshwar_home_products storefront updates and announcements.

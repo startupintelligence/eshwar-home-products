@@ -43,4 +43,16 @@ test("home and catalogue pages render the direct Call and WhatsApp actions", asy
 test("the build emits crawl files", async () => {
   await assert.doesNotReject(access(builtFile("robots.txt")));
   await assert.doesNotReject(access(builtFile("sitemap.xml")));
+  await assert.doesNotReject(access(builtFile("llms.txt")));
+  await assert.doesNotReject(access(builtFile("ai-dataset.json")));
+
+  const llms = await readFile(builtFile("llms.txt"), "utf8");
+  const lines = llms.trim().split(/\r?\n/);
+  assert.equal(lines[0], "# Eshwar Home Products", "llms.txt must start with store H1");
+  assert.ok(lines[2]?.startsWith("> "), "llms.txt must follow H1 with a single blockquote summary");
+  const sectionBody = lines.slice(lines.findIndex((line) => line.startsWith("## ")));
+  for (const line of sectionBody) {
+    if (!line.trim() || line.startsWith("## ")) continue;
+    assert.match(line, /^- \[[^\]]+\]\(https:\/\/[^\s)]+\): .+/, `Invalid llms.txt section line: ${line}`);
+  }
 });
