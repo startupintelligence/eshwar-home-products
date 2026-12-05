@@ -1654,6 +1654,14 @@ const kitchenHighlights = [
     align-items: center;
     gap: 16px;
   }
+
+  /* Keep homepage filter controls comfortably tappable on touch screens. */
+  @media (max-width: 768px) {
+    .home-meal-filters .filter-button,
+    .home-stories-filters .filter-button {
+      min-height: 48px;
+    }
+  }
 </style>
 
 <script>
