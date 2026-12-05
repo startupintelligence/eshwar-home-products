@@ -145,7 +145,7 @@ All 30 product photographs have WebP derivatives and are actively used by the we
 
 Keep all original JPEGs unchanged. Maintain the filename and width mappings in `src/data/riceVarieties.ts`; adding a photograph to a folder alone does not register it in the catalogue.
 
-The build runs `npm run optimize:rice-images` before Astro compiles. **Current optimizer scope:** `scripts/optimize-rice-images.mjs` explicitly regenerates 11 large rice/millet WebP variants (up to 640px). The other rice/millet large variants and all Aval WebP variants are already committed in the repository. Update the script when changing the image set so every derivative remains reproducible.
+The development server and production build run `npm run optimize:rice-images` automatically. The script reads the approved image paths and target widths directly from `src/data/riceVarieties.ts`, then generates or verifies both the `-400.webp` thumbnail and the mapped larger WebP variant for every one of the 30 records (22 rice/millet and 8 Aval). That is 60 responsive WebP derivatives in total. Rice/millet large variants use their mapped widths (up to 640px); Aval large variants use 768px. Missing, invalid, or incorrectly sized files are regenerated from the untouched JPEG originals. The script fails if a source or mapping is missing, if the expected 22/8 records are not present, or if an output width does not match its filename and data mapping.
 
 Recommended locations for future product photographs:
 
@@ -204,7 +204,7 @@ The local development server uses port 3000.
 | `npm run check` | Runs Astro and TypeScript checks |
 | `npm run test:validation` | Runs input-validation and utility tests |
 | `npm run test:rules` | Starts the Firestore emulator and runs security-rules tests |
-| `npm run optimize:rice-images` | Generates or refreshes the configured rice/millet WebP derivatives; also runs during development startup and production builds |
+| `npm run optimize:rice-images` | Generates or verifies both responsive WebP sizes for all 22 rice/millet and 8 Aval photographs; also runs before development and production builds |
 | `npm run build` | Runs validation tests, Astro checks, image optimization, the production build, and the site smoke test |
 | `node tests/csp-browser-check.mjs` | Runs the Chromium browser check for CSP headers/violations, console and page errors, and exact 404 response URLs; GitHub Actions provides Chromium |
 | `npm run preview` | Serves the built site locally |
