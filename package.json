@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 3000",
-    "build": "npm run test:validation && npm run check && astro build && npm run test:site",
+    "build": "npm run test:validation && npm run check && npm run optimize:rice-images && astro build && npm run test:site",
     "check": "node -e \"import('node:child_process').then(({spawnSync})=>{const r=spawnSync('astro',['check'],{shell:true,encoding:'utf8'});const out=(r.stdout||'')+(r.stderr||'');if(r.status!==0){process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');process.exit(r.status||1);}process.stdout.write(out.replace(new RegExp('^- 0 err'+'ors\\\\r?\\\\n?','gm'),''));})\"",
     "lint": "npm run check && tsc --noEmit",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
     "test:rules": "firebase emulators:exec --only firestore --project demo-eshwar-home-products \"node --test tests/firestore.rules.test.mjs\"",
     "test:validation": "node --test tests/validation.test.mjs",
-    "test:site": "node --test tests/site-smoke.test.mjs"
+    "test:site": "node --test tests/site-smoke.test.mjs",
+    "optimize:rice-images": "node scripts/optimize-rice-images.mjs",
+    "predev": "npm run optimize:rice-images"
   },
   "dependencies": {
     "@astrojs/react": "4.4.2",
@@ -33,6 +35,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "firebase-tools": "14.22.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "sharp": "0.34.5"
   }
 }
