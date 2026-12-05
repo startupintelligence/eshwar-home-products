@@ -76,7 +76,7 @@ const whatsappHref = buildWhatsAppUrl(
   const triggers = document.querySelectorAll("[data-contact-trigger]");
 
   if (prompt && triggers.length) {
-    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideTimer: number | undefined;
 
     const hidePrompt = () => {
       prompt.classList.remove("is-visible");
