@@ -1078,6 +1078,18 @@ const kitchenHighlights = [
     text-underline-offset: 3px;
   }
 
+  /* Keep printed-board labels readable regardless of generic link-state styles. */
+  .home-gallery-tile.is-board .home-gallery-label {
+    background: #FFFAF2;
+    color: #321707;
+  }
+
+  .home-gallery-tile.is-board:hover .home-gallery-label,
+  .home-gallery-tile.is-board:focus-visible .home-gallery-label {
+    background: #F4E5CE;
+    color: #211007;
+  }
+
   /* 4. Customer Stories Section */
   .home-stories-section {
     padding: clamp(56px, 7vw, 92px) 0;
