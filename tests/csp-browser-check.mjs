@@ -14,6 +14,7 @@ if (!csp) {
 }
 
 const routes = ["/", "/products/", "/perambur-millet-store/"];
+const assetBasePath = process.env.GITHUB_ACTIONS === "true" ? "/eshwar-home-products" : "";
 const mimeTypes = {
   ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
@@ -34,7 +35,10 @@ const mimeTypes = {
 const server = createServer(async (request, response) => {
   try {
     const requestUrl = new URL(request.url ?? "/", "http://127.0.0.1");
-    const pathname = decodeURIComponent(requestUrl.pathname);
+    let pathname = decodeURIComponent(requestUrl.pathname);
+    if (assetBasePath && (pathname === assetBasePath || pathname.startsWith(`${assetBasePath}/`))) {
+      pathname = pathname.slice(assetBasePath.length) || "/";
+    }
     let filePath = path.resolve(distDir, `.${pathname}`);
 
     if (filePath !== distDir && !filePath.startsWith(`${distDir}${path.sep}`)) {
@@ -119,6 +123,13 @@ try {
   for (const route of routes) {
     const page = await browser.newPage();
     const pageFailures = [];
+
+    page.on("response", (response) => {
+      if (response.status() !== 404) return;
+      const detail = response.url();
+      console.log(`[browser:404] ${route} ${detail}`);
+      pageFailures.push({ type: "http-404", detail });
+    });
 
     page.on("console", (message) => {
       if (message.type() !== "error") return;
