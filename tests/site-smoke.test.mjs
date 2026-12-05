@@ -34,7 +34,9 @@ test("home and catalogue pages render the direct Call and WhatsApp actions", asy
     assert.ok(html.includes('href="https://wa.me/919941209953?text='), `${route}: incorrect WhatsApp destination`);
     assert.ok(html.includes('aria-label="WhatsApp Eshwar Home Products"'), `${route}: missing WhatsApp label`);
 
-    assert.ok(!html.includes("Need Help? Contact us!"), `${route}: old contact prompt returned`);
+    assert.ok(html.includes('class="contact-fab-prompt"'), `${route}: missing interaction prompt`);
+    assert.ok(html.includes('aria-hidden="true"'), `${route}: prompt must start hidden`);
+    assert.ok(html.includes("Need Help? Contact us!"), `${route}: missing prompt copy`);
   }
 });
 
