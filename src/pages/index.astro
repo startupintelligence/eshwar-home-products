@@ -1078,6 +1078,45 @@ const kitchenHighlights = [
     text-underline-offset: 3px;
   }
 
+  a.home-gallery-tile.is-board,
+  a.home-gallery-tile.is-board:link,
+  a.home-gallery-tile.is-board:visited {
+    background: #FFFAF2;
+    color: #321707;
+    text-decoration: none;
+  }
+
+  a.home-gallery-tile.is-board .home-gallery-label,
+  a.home-gallery-tile.is-board:link .home-gallery-label,
+  a.home-gallery-tile.is-board:visited .home-gallery-label {
+    background: #FFFAF2;
+    color: #321707;
+  }
+
+  a.home-gallery-tile.is-board:hover,
+  a.home-gallery-tile.is-board:focus-visible,
+  a.home-gallery-tile.is-board:active,
+  a.home-gallery-tile.is-board:visited:hover,
+  a.home-gallery-tile.is-board:visited:focus-visible {
+    color: #211007;
+  }
+
+  a.home-gallery-tile.is-board:hover .home-gallery-label,
+  a.home-gallery-tile.is-board:focus-visible .home-gallery-label,
+  a.home-gallery-tile.is-board:active .home-gallery-label,
+  a.home-gallery-tile.is-board:visited:hover .home-gallery-label,
+  a.home-gallery-tile.is-board:visited:focus-visible .home-gallery-label {
+    background: #F4E5CE;
+    color: #211007;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a.home-gallery-tile.is-board:focus-visible {
+    outline: 3px solid #FFC95A;
+    outline-offset: 2px;
+  }
+
   /* 4. Customer Stories Section */
   .home-stories-section {
     padding: clamp(56px, 7vw, 92px) 0;
