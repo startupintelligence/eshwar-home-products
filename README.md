@@ -85,6 +85,8 @@ Machine-readable public resources are also available at `/llms.txt` and `/ai-dat
 │       ├── placeholders/          # Representative category artwork
 │       ├── products/              # Product photographs supplied for the catalogue
 │       └── store/                 # Reserved for approved store photographs
+├── scripts/                      # Build-time image optimization scripts
+│   └── optimize-rice-images.mjs  # Rice/millet WebP derivative generation
 ├── src/
 │   ├── app/config/                # Site-level configuration
 │   ├── assets/images/             # Source images imported and optimized by Astro
@@ -98,7 +100,9 @@ Machine-readable public resources are also available at `/llms.txt` and `/ai-dat
 │   ├── styles/                    # Brand, responsive, story, and admin CSS
 │   ├── types/                     # Shared TypeScript types
 │   └── utils/                     # Cookie, maps, and validation helpers
-├── tests/                         # Validation and Firestore rules tests
+├── tests/
+│   ├── csp-browser-check.mjs     # Cloud Chromium CSP and 404 verification
+│   └── ...                       # Validation, site smoke, and Firestore rules tests
 ├── astro.config.mjs
 ├── firebase.json
 ├── firestore.rules
@@ -127,26 +131,19 @@ Keep public business facts consistent across these sources and the page content.
 - `public/images/placeholders/` contains lightweight 4:3 category illustrations. These are representative artwork, not photographs of specific products or proof of current stock.
 - `public/icons/` and `public/favicon/` contain the app, touch, and browser icons.
 
-### Product photographs currently in the repository
+### Rice, millet, and Aval product photographs
 
-The current repository snapshot contains **12 JPEG photographs** in `public/images/products/rice-millets/`:
+`src/data/riceVarieties.ts` defines **22 rice and whole-millet varieties** (16 traditional rice varieties and 6 whole millets) plus **8 Aval flake varieties**. Each record maps its approved English and Tamil names, untouched original JPEG, and responsive WebP paths.
 
-- Bamboo Rice
-- Black Kavuni Rice
-- Poongar Rice
-- Arupatham Kuruvai Rice
-- Garudan Samba Rice
-- Karunguruvai Rice
-- Kattuyanam Rice
-- Kichili Samba Rice
-- Salem Sanna Rice
-- Seeraga Samba Rice
-- Thanga Samba Rice
-- Thooyamalli Rice
+All 30 product photographs have WebP derivatives and are actively used by the website:
 
-These files are stored as source product assets. **They are not yet referenced by the website components**, so adding a file to this folder alone does not make it appear on the public product page. Product image integration and any image optimization should be handled as a separate reviewed change.
+- `public/images/products/rice-millets/` contains 22 original JPEGs, matching `-400.webp` small variants, and larger responsive variants up to 640px. Where a source is narrower than 640px, the larger filename uses its actual width (for example, `-554.webp` or `-500.webp`).
+- `public/images/products/aval-flakes/` contains 8 original JPEGs, matching `-400.webp` and `-768.webp` variants.
+- `/products/` displays the rice, millet, and Aval photography. The quick-view dialog shows the product photograph with its English and Tamil names. The homepage also displays the Traditional Rice preview.
 
-Current product image filenames use a mix of uppercase and lowercase characters and slightly different spellings. Preserve the actual product identity when normalizing filenames; do not rename files until their mapping to the approved English and Tamil product names has been checked.
+Keep all original JPEGs unchanged. Maintain the filename and width mappings in `src/data/riceVarieties.ts`; adding a photograph to a folder alone does not register it in the catalogue.
+
+The build runs `npm run optimize:rice-images` before Astro compiles. **Current optimizer scope:** `scripts/optimize-rice-images.mjs` explicitly regenerates 11 large rice/millet WebP variants (up to 640px). The other rice/millet large variants and all Aval WebP variants are already committed in the repository. Update the script when changing the image set so every derivative remains reproducible.
 
 Recommended locations for future product photographs:
 
@@ -205,7 +202,9 @@ The local development server uses port 3000.
 | `npm run check` | Runs Astro and TypeScript checks |
 | `npm run test:validation` | Runs input-validation and utility tests |
 | `npm run test:rules` | Starts the Firestore emulator and runs security-rules tests |
-| `npm run build` | Runs validation tests, Astro checks, and the production build |
+| `npm run optimize:rice-images` | Generates or refreshes the configured rice/millet WebP derivatives; also runs during development startup and production builds |
+| `npm run build` | Runs validation tests, Astro checks, image optimization, the production build, and the site smoke test |
+| `node tests/csp-browser-check.mjs` | Runs the Chromium browser check for CSP headers/violations, console and page errors, and exact 404 response URLs; GitHub Actions provides Chromium |
 | `npm run preview` | Serves the built site locally |
 
 The Firestore rules tests use the Firebase emulator and the demo project ID `demo-eshwar-home-products`. The `build` script does not run the Firestore rules suite; the GitHub Actions workflow runs that suite as a separate step.
