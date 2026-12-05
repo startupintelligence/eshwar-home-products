@@ -102,7 +102,9 @@ Machine-readable public resources are also available at `/llms.txt` and `/ai-dat
 │   └── utils/                     # Cookie, maps, and validation helpers
 ├── tests/
 │   ├── csp-browser-check.mjs     # Cloud Chromium CSP and 404 verification
-│   └── ...                       # Validation, site smoke, and Firestore rules tests
+│   ├── firestore.rules.test.mjs  # Firestore authorization tests
+│   ├── site-smoke.test.mjs       # Built-site smoke tests
+│   └── validation.test.mjs       # Input and utility validation tests
 ├── astro.config.mjs
 ├── firebase.json
 ├── firestore.rules
