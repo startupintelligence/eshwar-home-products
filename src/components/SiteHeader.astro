@@ -109,7 +109,7 @@ const base = import.meta.env.BASE_URL;
   const searchInput = document.querySelector<HTMLInputElement>("#ehp-header-search-input");
   const mobileSearchToggle = document.querySelector<HTMLButtonElement>(".mobile-search-toggle");
 
-  const getHeaderOffset = () => (header ? header.getBoundingClientRect().height + 12 : 84);
+
 
   const smoothScrollToY = (targetY: number, onComplete?: () => void) => {
     const clampedTarget = Math.max(0, Math.round(targetY));
@@ -147,11 +147,14 @@ const base = import.meta.env.BASE_URL;
   };
 
   const scrollToSection = (target: HTMLElement, focusTarget = true) => {
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
-    smoothScrollToY(targetTop, () => {
-      if (!focusTarget) return;
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => {
+      const headerHeight = header ? header.getBoundingClientRect().height : 72;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - (headerHeight + 12);
+      smoothScrollToY(targetTop, () => {
+        if (!focusTarget) return;
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      });
     });
   };
 
@@ -223,6 +226,7 @@ const base = import.meta.env.BASE_URL;
 
   const closeNavigation = () => {
     if (!toggle || !navigation) return;
+    if (toggle.getAttribute("aria-expanded") !== "true" && !navigation.classList.contains("is-open")) return;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open navigation menu");
     navigation.classList.remove("is-open");

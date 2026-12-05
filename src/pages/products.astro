@@ -10,25 +10,31 @@ import ragiImg from "../assets/images/ESH_Ragi_Pack.jpeg";
 import badamImg from "../assets/images/ESH_Badam_Pack.jpeg";
 
 async function buildCoverImageSet(image: ImageMetadata) {
-  const [w400, w800] = await Promise.all([
-    getImage({ src: image, width: 400, height: 300, format: "webp", fit: "cover" }),
-    getImage({ src: image, width: 800, height: 600, format: "webp", fit: "cover" }),
-  ]);
+  const variants = await Promise.all(
+    [240, 360, 480, 720].map(async (w) => ({
+      w,
+      img: await getImage({ src: image, width: w, height: Math.round(w * 0.75), format: "webp", fit: "cover", quality: 70 }),
+    })),
+  );
+  const last = variants[variants.length - 1];
   return {
-    src: w800.src,
-    srcset: `${w400.src} 400w, ${w800.src} 800w`,
+    src: last.img.src,
+    srcset: variants.map(({ w, img }) => `${img.src} ${w}w`).join(", "),
     isPack: false,
   };
 }
 
 async function buildPackImageSet(image: ImageMetadata) {
-  const [w400, w800] = await Promise.all([
-    getImage({ src: image, width: 400, height: 300, format: "webp", fit: "contain", background: "#F2EBE0" }),
-    getImage({ src: image, width: 800, height: 600, format: "webp", fit: "contain", background: "#F2EBE0" }),
-  ]);
+  const variants = await Promise.all(
+    [240, 360, 480, 720].map(async (w) => ({
+      w,
+      img: await getImage({ src: image, width: w, height: Math.round(w * 0.75), format: "webp", fit: "contain", background: "#F2EBE0", quality: 70 }),
+    })),
+  );
+  const last = variants[variants.length - 1];
   return {
-    src: w800.src,
-    srcset: `${w400.src} 400w, ${w800.src} 800w`,
+    src: last.img.src,
+    srcset: variants.map(({ w, img }) => `${img.src} ${w}w`).join(", "),
     isPack: true,
   };
 }
@@ -218,10 +224,10 @@ const pantryBreadcrumbs = { "@context": "https://schema.org", "@type": "Breadcru
                     <img
                       src={shelfVisual?.src ?? `${import.meta.env.BASE_URL}${group.placeholderImage}`}
                       srcset={shelfVisual?.srcset}
-                      sizes="(max-width: 760px) 100vw, 420px"
+                      sizes="(max-width: 760px) 92vw, 420px"
                       alt={shelfVisual?.alt ?? group.placeholderAlt}
-                      width="800"
-                      height="600"
+                      width="720"
+                      height="540"
                       loading={index === 0 ? "eager" : "lazy"}
                       decoding="async"
                     />

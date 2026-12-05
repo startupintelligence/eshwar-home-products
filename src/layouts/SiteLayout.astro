@@ -10,6 +10,8 @@ import "../styles/brand-system.css";
 import "../styles/mobile-responsive.css";
 import plusJakartaPreloadHref from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
 import frauncesPreloadHref from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+import frauncesItalicPreloadHref from "@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url";
+import notoTamil600PreloadHref from "@fontsource/noto-sans-tamil/files/noto-sans-tamil-tamil-600-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -41,9 +43,9 @@ const schemaLogo = new URL("icons/icon-512.png", siteUrl).toString();
 
 const heroPreload = preloadHomeHero
   ? await Promise.all(
-      [380, 560, 840, 1120].map(async (w) => ({
+      [360, 480, 640, 960].map(async (w) => ({
         w,
-        img: await getImage({ src: shopFrontImg, width: w, format: "webp", quality: 76 }),
+        img: await getImage({ src: shopFrontImg, width: w, format: "webp", quality: 70 }),
       }))
     )
   : null;
@@ -89,13 +91,19 @@ const storeSchema = {
 <link rel="icon" type="image/png" sizes="32x32" href={favicon32} /><link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon} /><link rel="canonical" href={canonical} /><link rel="alternate" type="text/plain" href={base + "llms.txt"} title="LLM Store Summary" />
 <link rel="preload" as="font" type="font/woff2" href={plusJakartaPreloadHref} crossorigin />
 <link rel="preload" as="font" type="font/woff2" href={frauncesPreloadHref} crossorigin />
+{preloadHomeHero && (
+  <>
+    <link rel="preload" as="font" type="font/woff2" href={frauncesItalicPreloadHref} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={notoTamil600PreloadHref} crossorigin />
+  </>
+)}
 {heroPreload && (
   <link
     rel="preload"
     as="image"
     href={heroPreloadHref}
     imagesrcset={heroPreloadSrcset}
-    imagesizes="(max-width: 860px) calc(100vw - 32px), (max-width: 1200px) 46vw, 560px"
+    imagesizes="(max-width: 640px) 92vw, 540px"
     fetchpriority="high"
   />
 )}
@@ -132,8 +140,13 @@ const storeSchema = {
     .map((code) => String.fromCharCode(code))
     .join("");
   document.querySelectorAll("[data-email-contact]").forEach((node) => {
-    node.setAttribute("href", `mailto:${emailAddress}`);
-    node.textContent = emailAddress;
+    const mailtoHref = `mailto:${emailAddress}`;
+    if (node.getAttribute("href") !== mailtoHref) {
+      node.setAttribute("href", mailtoHref);
+    }
+    if (node.textContent?.trim() !== emailAddress) {
+      node.textContent = emailAddress;
+    }
   });
 </script>
 </body>

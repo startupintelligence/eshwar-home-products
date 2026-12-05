@@ -41,17 +41,35 @@ const ask = (item: string) =>
       ".",
   );
 
+const hasGoogleMapsKey = Boolean(
+  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "").trim(),
+);
+
 const makeThumb = async (src: ImageMetadata) =>
-  getImage({ src, width: 104, height: 104, format: "webp", fit: "cover", quality: 78 });
+  getImage({ src, width: 104, height: 104, format: "webp", fit: "cover", quality: 70 });
 
 const makeCardImage = async (src: ImageMetadata) => {
-  const [w400, w760] = await Promise.all([
-    getImage({ src, width: 400, height: 300, format: "webp", fit: "cover", quality: 78 }),
-    getImage({ src, width: 760, height: 570, format: "webp", fit: "cover", quality: 78 }),
-  ]);
+  const candidateWidths = [240, 360, 480, 720].filter((w) => w <= src.width);
+  const widths = candidateWidths.length ? candidateWidths : [src.width];
+  const variants = await Promise.all(
+    widths.map(async (w) => ({
+      w,
+      img: await getImage({
+        src,
+        width: w,
+        height: Math.round(w * 0.75),
+        format: "webp",
+        fit: "cover",
+        quality: 70,
+      }),
+    })),
+  );
+  const fallback = variants[variants.length - 1];
   return {
-    src: w760.src,
-    srcset: `${w400.src} 400w, ${w760.src} 760w`,
+    src: fallback.img.src,
+    width: fallback.w,
+    height: Math.round(fallback.w * 0.75),
+    srcset: variants.map(({ w, img }) => `${img.src} ${w}w`).join(", "),
   };
 };
 
@@ -98,6 +116,8 @@ const featuredProducts = [
     title: "Traditional Rice",
     image: cardPoongar.src,
     srcset: cardPoongar.srcset,
+    width: cardPoongar.width,
+    height: cardPoongar.height,
     alt: "Reddish-brown Poongar rice grains in a wooden bowl beside golden paddy stalks",
     enquiry: "traditional rice varieties such as Black Kavuni, Poongar, and Seeraga Samba",
     description: "Heirloom and traditional South Indian rice varieties including Black Kavuni, Poongar, Seeraga Samba, Bamboo Rice, Thooyamalli, and Kattuyanam.",
@@ -117,6 +137,8 @@ const featuredProducts = [
     featuredLabel: "Pantry Range",
     image: cardMillet.src,
     srcset: cardMillet.srcset,
+    width: cardMillet.width,
+    height: cardMillet.height,
     alt: "Woven basket and clay bowl filled with whole pearl millet grains beside golden millet stalks",
     enquiry: "whole millets and millet varieties",
     description: "Thinai, Varagu, Samai, Kuthiraivali, Ragi, and Kambu in whole grain and flour.",
@@ -129,6 +151,8 @@ const featuredProducts = [
     title: "Ragi & Millet Snacks",
     image: cardRagi.src,
     srcset: cardRagi.srcset,
+    width: cardRagi.width,
+    height: cardRagi.height,
     alt: "Official Eshwar Home Products Ragi finger millet pouch pack",
     enquiry: "ragi, millet cookies, flakes and sevai",
     description: "Sprouted ragi flours, millet flakes, vermicelli, pasta, and everyday tiffin snacks.",
@@ -141,6 +165,8 @@ const featuredProducts = [
     title: "Cold-Pressed Oils",
     image: cardOils.src,
     srcset: cardOils.srcset,
+    width: cardOils.width,
+    height: cardOils.height,
     alt: "Glass bottles of golden gingelly sesame oil and groundnut Chekku oil beside sesame seeds and peanuts on dark wood",
     enquiry: "cold-pressed oils",
     description: "Wood-pressed gingelly, groundnut, and coconut oils chosen for everyday cooking.",
@@ -153,6 +179,8 @@ const featuredProducts = [
     title: "Ghee & Honey",
     image: cardGhee.src,
     srcset: cardGhee.srcset,
+    width: cardGhee.width,
+    height: cardGhee.height,
     alt: "Glass jars of golden granular cow ghee and wild forest honey with a brass spoon on warm timber",
     enquiry: "ghee and honey",
     description: "Browse cow ghee, honey and dairy essentials, subject to current stock.",
@@ -165,6 +193,8 @@ const featuredProducts = [
     title: "Nuts & Dry Fruits",
     image: cardBadam.src,
     srcset: cardBadam.srcset,
+    width: cardBadam.width,
+    height: cardBadam.height,
     alt: "Official Eshwar Home Products Badam almonds pouch pack",
     enquiry: "badam, cashews, pista and dry fruits",
     description: "Browse nuts, dry fruits and pantry pulses, subject to current stock.",
@@ -291,10 +321,10 @@ const kitchenHighlights = [
                 <img
                   src={product.image}
                   srcset={product.srcset}
-                  sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 46vw, 380px"
+                  sizes="(max-width: 600px) 92vw, (max-width: 1024px) 45vw, 376px"
                   alt={product.alt}
-                  width="760"
-                  height="570"
+                  width={product.width}
+                  height={product.height}
                   loading="lazy"
                   decoding="async"
                   referrerpolicy="no-referrer"
@@ -397,10 +427,10 @@ const kitchenHighlights = [
                 <Image
                   src={productsBoard1Img}
                   width={360}
-                  widths={[220, 360]}
-                  sizes="(max-width: 600px) 45vw, 220px"
+                  widths={[240, 360, 480, 720]}
+                  sizes="(max-width: 640px) 45vw, 230px"
                   format="webp"
-                  quality={74}
+                  quality={70}
                   alt="Printed Tamil rice and Siruthaniyam millet product board from Eshwar Home Products"
                   loading="lazy"
                   decoding="async"
@@ -414,10 +444,10 @@ const kitchenHighlights = [
                 <Image
                   src={productsBoard2Img}
                   width={360}
-                  widths={[220, 360]}
-                  sizes="(max-width: 600px) 45vw, 220px"
+                  widths={[240, 360, 480, 720]}
+                  sizes="(max-width: 640px) 45vw, 230px"
                   format="webp"
-                  quality={74}
+                  quality={70}
                   alt="Printed Tamil Chekku oils, ghee, honey, and pantry list from Eshwar Home Products"
                   loading="lazy"
                   decoding="async"
@@ -430,11 +460,11 @@ const kitchenHighlights = [
               <div class="home-gallery-media">
                 <Image
                   src={shopFrontImg}
-                  width={560}
-                  widths={[360, 560]}
-                  sizes="(max-width: 600px) 92vw, 260px"
+                  width={480}
+                  widths={[240, 360, 480, 720]}
+                  sizes="(max-width: 640px) 92vw, 230px"
                   format="webp"
-                  quality={74}
+                  quality={70}
                   alt="Front view of Eshwar Home Products in Perambur"
                   loading="lazy"
                   decoding="async"
@@ -597,7 +627,7 @@ const kitchenHighlights = [
       </div>
 
       <aside class="home-visit-card" id="visit" aria-labelledby="visit-title">
-        <StoreLocationMap client:visible compact />
+        {hasGoogleMapsKey ? <StoreLocationMap client:visible compact /> : <StoreLocationMap compact />}
         <div class="home-visit-card-body">
           <p class="eyebrow">Visit Our Store</p>
           <h3 id="visit-title">Good food, close to home.</h3>
