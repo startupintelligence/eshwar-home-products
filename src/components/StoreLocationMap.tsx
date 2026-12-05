@@ -100,7 +100,11 @@ function StoreMapCanvas({ compact = false, onStatusChange }: StoreMapCanvasProps
     status === APILoadingStatus.AUTH_FAILURE
   ) {
     return (
-      <div className={compact ? "ehp-gmap-fallback ehp-gmap-fallback--compact" : "ehp-gmap-fallback"}>
+      <div
+        className={compact ? "ehp-gmap-fallback ehp-gmap-fallback--compact" : "ehp-gmap-fallback"}
+        role="region"
+        aria-label="Store location map"
+      >
         <p className="ehp-gmap-fallback-kicker">Interactive map unavailable right now</p>
         <strong>Eshwar Home Products · Perambur</strong>
         <p>119/1, Paddy Field Rd, Chinnaiyan Colony, Perambur, Chennai 600011</p>
@@ -117,7 +121,7 @@ function StoreMapCanvas({ compact = false, onStatusChange }: StoreMapCanvasProps
   }
 
   return (
-    <div className="ehp-gmap-inner">
+    <div className="ehp-gmap-inner" role="region" aria-label="Store location map">
       <div className="ehp-gmap-toolbar" role="group" aria-label="Map view controls">
         <div className="ehp-gmap-btn-row">
           <button

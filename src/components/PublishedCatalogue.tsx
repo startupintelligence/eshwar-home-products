@@ -144,10 +144,11 @@ export default function PublishedCatalogue() {
               <span className="category-badge">{categoryLabels[categoryId]}</span>
               <h2><button className="live-product-title-trigger" type="button" data-ehp-dialog="product" data-ehp-title={product.name} data-ehp-description={product.description || "Ask the store about current availability and pack sizes."} data-ehp-items={JSON.stringify([product.name])} aria-haspopup="dialog">{product.name}</button></h2>
               {product.description && <p>{product.description}</p>}
-              <div className="live-product-meta">
-                {typeof product.price === "number" && <strong>₹{product.price.toLocaleString("en-IN")}</strong>}
-                {typeof product.available === "boolean" && <span>{product.available ? "Available" : "Currently unavailable"}</span>}
-              </div>
+              {typeof product.price === "number" && (
+                <div className="live-product-meta">
+                  <strong>₹{product.price.toLocaleString("en-IN")}</strong>
+                </div>
+              )}
             </div>
           </article>
         );
